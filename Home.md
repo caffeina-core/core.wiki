@@ -1,13 +1,4 @@
-<p align="center">
-<img src="https://github.com/caffeina-core/core/blob/master/Icon.png?raw=true" alt="Core" width="200"/>
-</p>
-<h2 align="center">Core</h2>
-<p align="center">
-is [[Caffeina|http://caffeina.co]] internal PHP SDK for rapid application development.
-</p>
 
-
----
 ### Installation
 
 Add package to your **composer.json**:
