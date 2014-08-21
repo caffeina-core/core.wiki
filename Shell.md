@@ -15,7 +15,7 @@ echo Shell::cal();
 
 This outputs :
 
-```
+```bash
     Agosto 2014
 Do Lu Ma Me Gi Ve Sa
                 1  2
@@ -51,7 +51,11 @@ echo Shell::example_command([
 ],'other commands');
 ```
 
-Compiles to : `/usr/bin/env example_command --silent --username='Gordon Freeman' --profile other commands`
+Compiles to : 
+
+```bash
+/usr/bin/env example_command --silent --username='Gordon Freeman' --profile other commands
+```
 
 #### Passing a Shell object
 
@@ -64,8 +68,11 @@ Shell::pipe(
 );
 ```
 
-Compiles to : `cal | /usr/bin/env grep $(/usr/bin/env date +%d)`
+Compiles to : 
 
+```bash
+cal | /usr/bin/env grep $(/usr/bin/env date +%d)
+```
 
 #### Lazy Execution
 
@@ -174,7 +181,11 @@ echo Shell::pipe(
 );
 ```
 
-Compiles as : `cal | /usr/bin/env grep -E "\d{4}" | /usr/bin/env sed -e "s/^ *//" -e "s/ *$//"`
+Compiles as : 
+
+```bash
+cal | /usr/bin/env grep -E "\d{4}" | /usr/bin/env sed -e "s/^ *//" -e "s/ *$//"
+```
 
 Another example are some git aliases for an easy deploy system:
 
