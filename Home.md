@@ -1,4 +1,4 @@
-[[Icon.png]]
+[[https://github.com/caffeina-core/core/blob/master/Icon.png]]
 
 Core is [[Caffeina|http://caffeina.co]] internal PHP SDK for rapid application development.
 
