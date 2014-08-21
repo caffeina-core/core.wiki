@@ -1,4 +1,3 @@
-# Cache
 The Cache module allow you to handle an object persistence between requests and store heavy-computing persistent data.
 
 
