@@ -9,7 +9,7 @@ The Shell class permits the invocation of shell commands via dynamic static meth
 
 Run the `cal` command :
 
-```
+```php
 echo Shell::cal();
 ```
 
@@ -30,7 +30,7 @@ Do Lu Ma Me Gi Ve Sa
 
 You can send multiple arguments to the command by passing parameters to the method.
 
-```
+```php
 echo Shell::ls('-la ./');
 
 // or
@@ -42,7 +42,7 @@ echo Shell::ls('-la', './');
 
 If an array is passed as an argument it will be interpreted as an options map :
 
-```
+```php
 echo Shell::example_command([
     'silent',
     'username' => 'Gordon Freeman',
@@ -57,7 +57,7 @@ Compiles to : `/usr/bin/env example_command --silent --username='Gordon Freeman'
 
 If a Shell object is passed as an argument it will be compiled ad a direct evaluation subcommand :
 
-```
+```php
 Shell::pipe(
     Shell::cal(),
     Shell::grep(Shell::date('+%d'))
@@ -73,7 +73,7 @@ Shell command are not invoked immediately, but only on result evaluation (lazy i
 
 To invoke the command you must force the evaluation to string or call the `run` method;
 
-```
+```php
 // Not executed.
 $command = Shell::cal();
 
@@ -98,7 +98,7 @@ $x = $command . '';
 
 You can retrieve the compiled shell command via the `getShellCommand` method.
 
-```
+```php
 echo Shell::sed('-e','"s/^ *//"','-e','"s/ *$//"')->getShellCommand();
 ```
 
@@ -113,7 +113,7 @@ Returns:
 
 If you want to concatenate multiple commands in a pipeline you must use the `pipe` method.
 
-```
+```php
 echo Shell::pipe(
   Shell::cal(),
   Shell::grep('-E','"\d{4}"'),
@@ -123,7 +123,7 @@ echo Shell::pipe(
 
 The compiled command is :
 
-```
+```bash
 cal | /usr/bin/env grep -E "\d{4}" | /usr/bin/env sed -e "s/^ *//" -e "s/ *$//"
 ```
 
@@ -138,7 +138,7 @@ August 2014
 
 Similar to command piping you can concatenate multiple shell commands via logical implication ( && ) using the `sequence` method.
 
-```
+```php
 echo Shell::sequence(
   Shell::nginx('-t'),
   Shell::nginx('-s reload')
@@ -147,7 +147,7 @@ echo Shell::sequence(
 
 The compiled command is :
 
-```
+```bash
 /usr/bin/env nginx -t && /usr/bin/env nginx -s reload
 ```
 
@@ -156,7 +156,7 @@ The compiled command is :
 
 You can create an alias to a complex or dynamic shell command via the `alias` method.
 
-```
+```php
 Shell::alias('trim',function(){
     return Shell::sed('-e','"s/^ *//"','-e','"s/ *$//"');
 });
@@ -166,7 +166,7 @@ Now you can use the alias `trim` as if it was a real command, when invoked the t
 
 **Example:**
 
-```
+```php
 echo Shell::pipe(
   Shell::cal(),
   Shell::grep('-E','"\d{4}"'),
@@ -178,7 +178,7 @@ Compiles as : `cal | /usr/bin/env grep -E "\d{4}" | /usr/bin/env sed -e "s/^ *//
 
 Another example are some git aliases for an easy deploy system:
 
-```
+```php
 Shell::alias('gitCommit',function($commit_message = 'Save'){
     return Shell::sequence(
         Shell::git('add -A'),
