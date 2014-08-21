@@ -6,7 +6,7 @@ The SQL module expose a shorthand for common database methods extending the PDO 
 You can bind the SQL module to a database with a DSN (Data Source Name) string via the `connect` method.
 Connection is lazy-loaded at the first database access.
 
-```
+```php
 SQL::connect('mysql:host=localhost;dbname=test','root','password');
 ```
 
@@ -15,7 +15,7 @@ SQL::connect('mysql:host=localhost;dbname=test','root','password');
 
 You can execute a SQL statement with the `exec` method. The query will be prepared and you can pass optional binding parameters as last function argument.
 
-```
+```php
 SQL::exec('TRUNCATE TABLE `users`');
 
 SQL::exec('DELETE FROM `users` WHERE `age` < 16');
@@ -26,7 +26,7 @@ SQL::exec('DELETE FROM `users` WHERE `age` < 16');
 
 The `value` method executes the query, with the optional parameters and returns the first column of the first row of the results.
 
-```
+```php
 $total_users = SQL::value('SELECT COUNT(1) FROM `users`');
 
 $user_is_registered = !!SQL::value('SELECT 1 FROM `users` WHERE username = :usr_name',[
@@ -40,7 +40,7 @@ $user_is_registered = !!SQL::value('SELECT 1 FROM `users` WHERE username = :usr_
 
 The `each` method executes the query, with the optional parameters and runs the passed callback with the current row object for every row of the results.
 
-```
+```php
 SQL::each('SELECT * FROM `users`',function($user){
   echo '<li><a href="mailto:', $user->email ,'">', $user->name ,'</a></li>';
 });
@@ -51,7 +51,7 @@ SQL::each('SELECT * FROM `users`',function($user){
 
 The `all` method is used to retrieve all results in a single call.
 
-```
+```php
 echo json_encode( SQL::all('SELECT `name` , `email` FROM `users`') );
 ```
 
@@ -61,7 +61,7 @@ echo json_encode( SQL::all('SELECT `name` , `email` FROM `users`') );
 
 The `insert` method is used to insert into a defined table a new row, passed as an associative array.
 
-```
+```php
 $inserted_item_id = SQL::insert('users',[
   'name'     => 'Stannis Baratheon',
   'password' => 'im_the_one_true_king',
@@ -73,7 +73,7 @@ $inserted_item_id = SQL::insert('users',[
 
 The `update` method is used to change a single row data, passed as an associative array.
 
-```
+```php
 SQL::update('users',[
   'id'       => 321,
   'name'     => 'King Stannis Baratheon',
@@ -82,7 +82,7 @@ SQL::update('users',[
 
 You can also override the name of the primary key column as the third function parameter, default is `id`
 
-```
+```php
 SQL::update('users',[
   'email'    => 'stannis@baratheon.com',
   'name'     => 'King Stannis Baratheon',
@@ -94,7 +94,7 @@ SQL::update('users',[
 
 The `update` method is used to change a single row data, passed as an associative array.
 
-```
+```php
 SQL::update('users',[
   'id'       => 321,
   'name'     => 'King Stannis Baratheon',
