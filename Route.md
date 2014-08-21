@@ -5,7 +5,7 @@ The Route module allow you to bind callbacks to HTTP requests.
 
 You can define a route via the `on` method.
 
-```
+```php
 Route::on('/hello',function(){
    echo 'Hello, Friend!';
 });
@@ -14,12 +14,12 @@ Route::on('/hello',function(){
 This is the simplest form to define an `HTTP GET` route responding on URL `/hello`.
 You can map the same route to multiple request methods using the fluent api interface.
 
-```
+```php
 Route::on('/hello')
-->via(['get','post'])
-->with(function(){
-   echo 'Hello, Friend!';
-});
+  ->via(['get','post'])
+  ->with(function(){
+     echo 'Hello, Friend!';
+  });
 ```
 The `via` method accepts an array of string for handled HTTP request methods.
 
@@ -27,7 +27,7 @@ The `with` method binds a callable function to the route.
 
 If you need to map various HTTP methods to different callbacks for a single URL _(like exposing a resource via a REST API)_ the `map` method allows you to pass a `method` => `callback` dictionary.
 
-```
+```php
 Route::map('/entity(/:id)/?',[
     'get' => function($id=null){
 		// READ: fetch the $id element or all if $id === null
@@ -58,7 +58,7 @@ The pattern is **ALWAYS** matched against the **end** of the `REQUEST_URI` param
 
 **Examples:**
 
-```
+```php
 Route::on('/element(/:id)/?',function($id=null){
 	if (null === $id){
 		$result = get_all_elements();
@@ -92,7 +92,7 @@ We can strenghten the former example adding rules to the `id` parameter for acce
 
 **Example:**
 
-```
+```php
 Route::on('/element(/:id)/?',function($id=null){
 	if (null === $id){
 		$result = get_all_elements();
@@ -115,7 +115,7 @@ This feature can be used for response-time optimization and for mounting route t
 
 *** Admin section ***
 
-```
+```php
 Route::group('/admin',function(){
 
     Route::on('/',function(){
@@ -137,7 +137,7 @@ Route::group('/admin',function(){
 
 *** CRUD controller ***
 
-```
+```php
 function generate_CRUD_controller_for($element_name){
 	Route::group('/'.$element_name,function() use ($element_name) {
 		Route::map('(/:id)',[
@@ -161,6 +161,4 @@ function generate_CRUD_controller_for($element_name){
 generate_CRUD_controller_for('user');
 generate_CRUD_controller_for('job');
 generate_CRUD_controller_for('skill');
-
-
 ```
