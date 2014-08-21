@@ -12,7 +12,7 @@ is [[Caffeina|http://caffeina.co]] internal PHP SDK for rapid application develo
 
 Add package to your **composer.json**:
 
-```
+```json
 {
   "require": {
     "caffeina-core/core": "dev-master"
@@ -22,13 +22,13 @@ Add package to your **composer.json**:
 
 Run composer:
 
-```
-php composer.phar install -o
+```bash
+$ php composer.phar install -o
 ```
 
 Now the entire toolchain is already available upon the vendor autoloader inclusion.
 
-```
+```php
 <?php
 // Load vendors
 include 'vendor/autoload.php';
