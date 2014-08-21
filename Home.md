@@ -20,7 +20,7 @@ Add package to your **composer.json**:
 }
 ```
 
-Run composer:
+Run [composer](https://getcomposer.org/download/):
 
 ```bash
 $ php composer.phar install -o
