@@ -1,4 +1,3 @@
-# Dictionary
 The Dictionary class defines a multi-level key value repository with dot notation keys accessors.
 
 
