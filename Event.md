@@ -1,10 +1,5 @@
 The Event module allow you to bind callbacks to custom events.
 
-**Index:**
-
-[TOC]
-
-
 ### Attach an handler
 ---
 
