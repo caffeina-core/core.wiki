@@ -135,34 +135,6 @@ Route::group('/admin',function(){
 });
 ```
 
-*** CRUD controller ***
-
-```php
-function generate_CRUD_controller_for($element_name){
-	Route::group('/'.$element_name,function() use ($element_name) {
-		Route::map('(/:id)',[
-		    'get' => function($id=null){
-				// READ: fetch the $id element or all if $id === null
-		    },
-		    'post' => function($id=null){
-		    	// CREATE: build a new element
-		    },
-		    'put' => function($id=null){
-		    	// UPDATE: modify $id element's properties
-		    },
-		    'delete' => function($id=null){
-		    	// DELETE: delete $id element
-		    },
-		])	
-	});
-}
-
-// Expose CRUD API for user, job and skill resources
-generate_CRUD_controller_for('user');
-generate_CRUD_controller_for('job');
-generate_CRUD_controller_for('skill');
-```
-
 ### Dispatching routes
 ---
 
