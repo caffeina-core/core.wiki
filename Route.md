@@ -162,3 +162,17 @@ generate_CRUD_controller_for('user');
 generate_CRUD_controller_for('job');
 generate_CRUD_controller_for('skill');
 ```
+
+### Dispatching routes
+---
+
+Remember to invoke the `dispatch` method before script end for route execution.
+
+```php
+Route::on('/hello',function(){
+   echo 'Hello, Friend!';
+});
+
+// Run the route dispatcher.
+Route::dispatch();
+```
