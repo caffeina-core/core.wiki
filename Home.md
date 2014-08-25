@@ -10,8 +10,10 @@
 - [[Dictionary]] : Key-Value repository
 - [[Event]] : Execute code on events
 - [[Filters]] : Overrides values
+- [[Hash]] : Hashes object, arrays, strings
 - [[HTTP]] : HTTP client
 - [[Installation]] : Startup a project
+- [[Password]] : Create/Verify secure password hashes
 - [[Request]] : Retrieve input data
 - [[Response]] : Wrap headers/body HTTP/CLI response
 - [[Route]] : Route URLs to functions
