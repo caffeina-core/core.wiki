@@ -129,11 +129,11 @@ Cache::using('File',[
 You can bybass all cache by passing `false` to the `Cache::enable` method.
 
 ```php
-Cache::enable(false);
+Cache::enabled(false);
 ```
 
 A common use for this is for disabling cache in debug mode.
 
 ```php
-Cache::enable(!Options::get('debug',false));
+Cache::enabled(!Options::get('debug',false));
 ```
