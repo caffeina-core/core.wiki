@@ -1,17 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
-  - [Getting an input parameter](#getting-an-input-parameter)
-- [### Getting an input parameter](####-getting-an-input-parameter)
-  - [Getting the URL / URI](#getting-the-url--uri)
-- [### Getting the URL / URI](####-getting-the-url--uri)
-  - [Getting the HTTP method](#getting-the-http-method)
-- [### Getting the HTTP method](####-getting-the-http-method)
-  - [Getting RAW/JSON data](#getting-rawjson-data)
-- [### Getting RAW/JSON data](####-getting-rawjson-data)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 Handles the HTTP request for the current execution.
 

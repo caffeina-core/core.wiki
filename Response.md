@@ -1,23 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
-- [### Appending data to the response](####-appending-data-to-the-response)
-  - [Appending data to the response](#appending-data-to-the-response)
-- [### Changing the content type](####-changing-the-content-type)
-  - [Changing the content type](#changing-the-content-type)
-- [### Adding an header to the response](####-adding-an-header-to-the-response)
-  - [Adding an header to the response](#adding-an-header-to-the-response)
-  - [Get all defined headers](#get-all-defined-headers)
-- [### Get all defined headers](####-get-all-defined-headers)
-  - [Get response body](#get-response-body)
-- [### Get response body](####-get-response-body)
-  - [Set the entire response body](#set-the-entire-response-body)
-- [### Set the entire response body](####-set-the-entire-response-body)
-  - [Set the HTTP response status](#set-the-http-response-status)
-- [### Set the HTTP response status](####-set-the-http-response-status)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 The Response module wrap and handles the payload sended to the request agent.
 

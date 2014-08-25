@@ -1,21 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
-- [### Building a dictionary](####-building-a-dictionary)
-  - [Building a dictionary](#building-a-dictionary)
-  - [Setting a value](#setting-a-value)
-- [### Setting a value](####-setting-a-value)
-  - [Getting a value](#getting-a-value)
-- [### Getting a value](####-getting-a-value)
-  - [Getting all values](#getting-all-values)
-- [### Getting all values](####-getting-all-values)
-  - [Clearing the dictionary](#clearing-the-dictionary)
-- [### Clearing the dictionary](####-clearing-the-dictionary)
-  - [Merging data](#merging-data)
-- [### Merging data](####-merging-data)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 The Dictionary class defines a multi-level key value repository with dot notation keys accessors.
 

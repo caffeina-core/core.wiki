@@ -1,15 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
-  - [Create a simple CLI app](#create-a-simple-cli-app)
-- [### Create a simple CLI app](####-create-a-simple-cli-app)
-  - [Define a command route](#define-a-command-route)
-- [### Define a command route](####-define-a-command-route)
-  - [Read options](#read-options)
-- [### Read options](####-read-options)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 You can define a command line interface via "command routes".
 

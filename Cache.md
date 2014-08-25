@@ -1,23 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
-- [### Retrieve a value](####-retrieve-a-value)
-  - [Retrieve a value](#retrieve-a-value)
-- [### Setting a value](####-setting-a-value)
-  - [Setting a value](#setting-a-value)
-- [### Delete a cached key](####-delete-a-cached-key)
-  - [Delete a cached key](#delete-a-cached-key)
-  - [Flush all cached keys](#flush-all-cached-keys)
-- [### Flush all cached keys](####-flush-all-cached-keys)
-  - [Check if a key is cached](#check-if-a-key-is-cached)
-- [### Check if a key is cached](####-check-if-a-key-is-cached)
-  - [Increment/Decrement a value](#incrementdecrement-a-value)
-- [### Increment/Decrement a value](####-incrementdecrement-a-value)
-  - [Changing caching strategy/driver](#changing-caching-strategydriver)
-- [### Changing caching strategy/driver](####-changing-caching-strategydriver)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 The Cache module allow you to handle an object persistence between requests and store heavy-computing persistent data.
 

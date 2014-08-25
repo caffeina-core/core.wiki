@@ -1,17 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
-  - [URL mapping](#url-mapping)
-- [### URL mapping](####-url-mapping)
-  - [URL pattern matching and parameters extraction](#url-pattern-matching-and-parameters-extraction)
-- [### URL pattern matching and parameters extraction](####-url-pattern-matching-and-parameters-extraction)
-  - [Route groups](#route-groups)
-- [### Route groups](####-route-groups)
-  - [Dispatching routes](#dispatching-routes)
-- [### Dispatching routes](####-dispatching-routes)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 The Route module allow you to bind callbacks to HTTP requests.
 

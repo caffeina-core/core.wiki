@@ -1,15 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
-  - [Request an URL](#request-an-url)
-- [### Request an URL](####-request-an-url)
-  - [Passing data to a request](#passing-data-to-a-request)
-- [### Passing data to a request](####-passing-data-to-a-request)
-  - [Adding headers](#adding-headers)
-- [### Adding headers](####-adding-headers)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 The [[HTTP]] module allow you to make request via cURL.
 

@@ -1,21 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
-    - [Init view engine](#init-view-engine)
-  - [### Init view engine](####-init-view-engine)
-    - [Create a view](#create-a-view)
-  - [### Create a view](####-create-a-view)
-    - [Rendering a view](#rendering-a-view)
-  - [### Rendering a view](####-rendering-a-view)
-    - [Passing data to a view](#passing-data-to-a-view)
-  - [### Passing data to a view](####-passing-data-to-a-view)
-- [{{ title }}](#-title-)
-- [Index page](#index-page)
-    - [Create a view with parameters shorthand](#create-a-view-with-parameters-shorthand)
-  - [### Create a view with parameters shorthand](####-create-a-view-with-parameters-shorthand)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 The [[View]] module handles the rendering of templates via various engines.
 
