@@ -123,7 +123,7 @@ Cache::using('File',[
 ```
 
 
-### <a name="enable_cache">#</a> Enable/Disable cache
+### Enable/Disable cache
 ---
 
 You can bybass all cache by passing `false` to the `Cache::enable` method.
