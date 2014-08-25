@@ -1,4 +1,3 @@
-
 <img src="https://github.com/caffeina-core/core/blob/master/core-logo.png?raw=true" height="200">
 
 # Documentation
@@ -6,16 +5,16 @@
 
 ## Table of Contents
 
-[[CLI]]
-[[Cache]]
-[[Dictionary]]
-[[Event]]
-[[Filters]]
-[[HTTP]]
-[[Installation]]
-[[Request]]
-[[Response]]
-[[Route]]
-[[SQL]]
-[[Shell]]
-[[View]]
+- [[CLI]] : Route commands to functions
+- [[Cache]] : Save time-consuming data
+- [[Dictionary]] : Key-Value repository
+- [[Event]] : Execute code on events
+- [[Filters]] : Overrides values
+- [[HTTP]] : HTTP client
+- [[Installation]] : Startup a project
+- [[Request]] : Retrieve input data
+- [[Response]] : Wrap headers/body HTTP/CLI response
+- [[Route]] : Route URLs to functions
+- [[SQL]] : Access SQL Databases
+- [[Shell]] : Run shell commands
+- [[View]] : HTML Templates
