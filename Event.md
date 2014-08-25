@@ -1,5 +1,5 @@
 
-The Event module allow you to bind callbacks to custom events.
+The [[Event]] module allow you to bind callbacks to custom events.
 
 ### Attach an handler
 ---

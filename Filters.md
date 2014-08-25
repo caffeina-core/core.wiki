@@ -1,5 +1,5 @@
 
-The Filters module allow you to permit user overrides to certain values.
+The [[Filters]] module allow you to permit user overrides to certain values.
 
 ### Adding a filter
 ---

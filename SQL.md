@@ -1,5 +1,5 @@
 
-The SQL module expose a shorthand for common database methods extending the PDO layer.
+The [[SQL]] module expose a shorthand for common database methods extending the PDO layer.
 
 ### Bind to database
 ---

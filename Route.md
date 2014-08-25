@@ -1,5 +1,5 @@
 
-The Route module allow you to bind callbacks to HTTP requests.
+The [[Route]] module allow you to bind callbacks to HTTP requests.
 
 ### URL mapping
 ---

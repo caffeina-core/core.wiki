@@ -1,5 +1,5 @@
 
-The Shell class can be used to execute OS commands.
+The [[Shell]] class can be used to execute OS commands.
 
 ### Executing a command
 ---

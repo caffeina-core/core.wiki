@@ -1,5 +1,5 @@
 
-The Response module wrap and handles the payload sended to the request agent.
+The [[Response]] module wrap and handles the payload sended to the request agent.
 
 ### Appending data to the response
 ---

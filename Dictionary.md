@@ -1,5 +1,5 @@
 
-The Dictionary class defines a multi-level key value repository with dot notation keys accessors.
+The [[Dictionary]] class defines a multi-level key value repository with dot notation keys accessors.
 
 
 ### Building a dictionary

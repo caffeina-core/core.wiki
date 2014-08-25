@@ -1,5 +1,5 @@
 
-The Cache module allow you to handle an object persistence between requests and store heavy-computing persistent data.
+The [[Cache]] module allow you to handle an object persistence between requests and store heavy-computing persistent data.
 
 
 ### Retrieve a value
