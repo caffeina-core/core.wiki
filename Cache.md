@@ -1,4 +1,3 @@
-
 The [[Cache]] module allow you to handle an object persistence between requests and store heavy-computing persistent data.
 
 
@@ -121,4 +120,20 @@ The default driver is **Memory**, a request-only persistent storage.
 Cache::using('File',[
 	'cache_dir' => __DIR__ . '/cache'
 ]);
+```
+
+
+### <a name="enable_cache">#</a> Enable/Disable cache
+---
+
+You can bybass all cache by passing `false` to the `Cache::enable` method.
+
+```php
+Cache::enable(false);
+```
+
+A common use for this is for disabling cache in debug mode.
+
+```php
+Cache::enable(!Options::get('debug',false));
 ```
