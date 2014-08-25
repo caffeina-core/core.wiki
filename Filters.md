@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+  - [Adding a filter](#adding-a-filter)
+- [### Adding a filter](####-adding-a-filter)
+  - [Removing a filter](#removing-a-filter)
+- [### Removing a filter](####-removing-a-filter)
+  - [Applying a filter](#applying-a-filter)
+- [### Applying a filter](####-applying-a-filter)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 The Filters module allow you to permit user overrides to certain values.
 
 ### Adding a filter

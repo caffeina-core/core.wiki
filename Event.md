@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+  - [Attach an handler](#attach-an-handler)
+- [### Attach an handler](####-attach-an-handler)
+  - [Trigger an event](#trigger-an-event)
+- [### Trigger an event](####-trigger-an-event)
+  - [Passing parameters to event handlers](#passing-parameters-to-event-handlers)
+- [### Passing parameters to event handlers](####-passing-parameters-to-event-handlers)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 The Event module allow you to bind callbacks to custom events.
 
 ### Attach an handler

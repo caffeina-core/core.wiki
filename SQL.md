@@ -1,3 +1,26 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [### Bind to database](####-bind-to-database)
+  - [Bind to database](#bind-to-database)
+- [### Execute a SQL statement](####-execute-a-sql-statement)
+  - [Execute a SQL statement](#execute-a-sql-statement)
+- [### Retrieve a single value](####-retrieve-a-single-value)
+  - [Retrieve a single value](#retrieve-a-single-value)
+  - [Retrieve rows](#retrieve-rows)
+- [### Retrieve rows](####-retrieve-rows)
+  - [Retrieve all results](#retrieve-all-results)
+- [### Retrieve all results](####-retrieve-all-results)
+  - [Insert a new row](#insert-a-new-row)
+- [### Insert a new row](####-insert-a-new-row)
+  - [Update a single row](#update-a-single-row)
+- [### Update a single row](####-update-a-single-row)
+  - [Delete a single row](#delete-a-single-row)
+- [### Delete a single row](####-delete-a-single-row)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 The SQL module expose a shorthand for common database methods extending the PDO layer.
 
 ### Bind to database

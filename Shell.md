@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+  - [Executing a command](#executing-a-command)
+- [### Executing a command](####-executing-a-command)
+    - [Passing a string](#passing-a-string)
+    - [Passing an array](#passing-an-array)
+    - [Passing a Shell object](#passing-a-shell-object)
+    - [Lazy Execution](#lazy-execution)
+  - [Get the compiled shell command](#get-the-compiled-shell-command)
+- [### Get the compiled shell command](####-get-the-compiled-shell-command)
+  - [Command piping](#command-piping)
+- [### Command piping](####-command-piping)
+- [### Command sequencing](####-command-sequencing)
+  - [Command sequencing](#command-sequencing)
+  - [Command aliases](#command-aliases)
+- [### Command aliases](####-command-aliases)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 The Shell class can be used to execute OS commands.
 
 ### Executing a command
