@@ -27,5 +27,5 @@ This outputs :
 <script>location.href="/login"</script>
 ```
 
-If the optional boolean parameter `$parent` is passed as `true` the `parent.location` object is used. This is useful for redirecting inside iframes, like in Facebook Page Tab apps.
+> If the optional boolean parameter `$parent` is passed as `true` the `parent.location` object is used. This is useful for redirecting inside iframes, like in Facebook Page Tab apps.
 
