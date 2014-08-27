@@ -7,18 +7,28 @@
 
 - [[CLI]] : Route commands to functions
 - [[Cache]] : Save time-consuming data
+- [[Check]] : Validate data
 - [[Dictionary]] : Key-Value repository
+- [[Error]] : Handle errors
 - [[Event]] : Execute code on events
+- [[File]] : Utility for accessing stored data on filesystem
 - [[Filters]] : Overrides values
 - [[Hash]] : Hashes object, arrays, strings
 - [[HTTP]] : HTTP client
 - [[Installation]] : Startup a project
+- [[Loader]] : Enable class autoloading
 - [[Messages]] : Pass cross-request messages
+- [[Options]] : Loads and merge options from various formats
+- [[Module]] : Extends class with new methods
 - [[Password]] : Create/Verify secure password hashes
+- [[Redirect]] : Redirect the request agent to other locations
 - [[Request]] : Retrieve input data
 - [[Response]] : Wrap headers/body HTTP/CLI response
+- [[REST]] : REST API utilities
 - [[Route]] : Route URLs to functions
 - [[Session]] : Manage a session-persistent data stash
 - [[Shell]] : Run shell commands
+- [[String]] : Tool for text processing
 - [[SQL]] : Access SQL Databases
+- [[Token]] : Encode signed data in JWT tokens
 - [[View]] : HTML Templates
