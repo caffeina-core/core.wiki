@@ -13,10 +13,12 @@
 - [[Hash]] : Hashes object, arrays, strings
 - [[HTTP]] : HTTP client
 - [[Installation]] : Startup a project
+- [[Messages]] : Pass cross-request messages
 - [[Password]] : Create/Verify secure password hashes
 - [[Request]] : Retrieve input data
 - [[Response]] : Wrap headers/body HTTP/CLI response
 - [[Route]] : Route URLs to functions
-- [[SQL]] : Access SQL Databases
+- [[Session]] : Manage a session-persistent data stash
 - [[Shell]] : Run shell commands
+- [[SQL]] : Access SQL Databases
 - [[View]] : HTML Templates
