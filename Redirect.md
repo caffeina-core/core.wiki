@@ -21,6 +21,8 @@ The `Redirect::viaJavaScript($url)` method send to the browser a script for `loc
 Redirect::viaJavaScript('/login');
 ```
 
+This outputs :
+
 ```html
 <script>location.href="/login"</script>
 ```
