@@ -63,6 +63,12 @@ foreach( Message::all('error') as $error ){
 };
 ```
 
+### Clear all messages
+
+```php
+Message::clear();
+```
+
 ### Using messages in views
 ---
 
