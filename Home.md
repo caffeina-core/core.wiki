@@ -17,7 +17,7 @@
 - [[HTTP]] : HTTP client
 - [[Installation]] : Startup a project
 - [[Loader]] : Enable class autoloading
-- [[Messages]] : Pass cross-request messages
+- [[Message]] : Pass cross-request messages
 - [[Options]] : Loads and merge options from various formats
 - [[Module]] : Extends class with new methods
 - [[Password]] : Create/Verify secure password hashes
