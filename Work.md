@@ -41,8 +41,6 @@ Work::run();
 ### Example
 ---
 
-All registered workers will be executed and the method will release control after all of the workers have finished their job.
-
 ```php
 Work::add(function(){
   for ($i = 0; $i <= 20; $i++) {
