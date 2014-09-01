@@ -6,7 +6,7 @@ The [[Work]] module allow you to execute multiple jobs in parallel, via [coopera
 ### Add a worker
 ---
 
-Workers must be generators, so the `yield` keywords must be present.
+Workers must be generators, so the `yield` keywords must be present. When a worker is registered, an object of class `TaskCoroutine` is returned.
 
 ```php
 Work::add(function(){
