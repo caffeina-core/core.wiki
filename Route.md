@@ -1,4 +1,3 @@
-
 The [[Route]] module allow you to bind callbacks to HTTP requests.
 
 ### URL mapping
@@ -17,7 +16,7 @@ You can map the same route to multiple request methods using the fluent api inte
 
 ```php
 Route::on('/hello')
-  ->via(['get','post'])
+  ->via('get','post')
   ->with(function(){
      echo 'Hello, Friend!';
   });
@@ -124,7 +123,7 @@ Route::group('/admin',function(){
     });
 
     Route::on('/login')
-    ->via(['get','post'])
+    ->via('get','post')
     ->with(function(){
         // Handle login
     });
