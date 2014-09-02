@@ -1,4 +1,3 @@
-
 The [[View]] module handles the rendering of templates via various engines.
 
 Core ships a vanilla PHP template engine ([[PHPView]]), you can find other bridges in the [caffeina-core](https://github.com/caffeina-core) repository
@@ -17,7 +16,9 @@ View::using(new PHPView(__DIR__.'/templates'));
 
 You can create a view object the `View::from($template_name)` factory method.
 
-The `$template_name` is the relative path of the template inside the template directory. Extension must be omitted, it's automatically handled by the engine.
+The `$template_name` is the relative path of the template inside the template directory.
+
+> Extension **must be omitted**, it's automatically handled by the engine.
 
 ```php
 // Prepares /templates/index.php
