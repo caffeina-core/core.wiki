@@ -9,6 +9,7 @@
 - [[Cache]] : Save time-consuming data
 - [[Check]] : Validate data
 - [[Dictionary]] : Key-Value repository
+- [[Email]] : Send messages via Email services
 - [[Error]] : Handle errors
 - [[Event]] : Execute code on events
 - [[File]] : Utility for accessing stored data on filesystem
