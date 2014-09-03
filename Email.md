@@ -22,3 +22,28 @@ Email::using('SMTP',[
   'password' => 'pepperpotts',
 ]);
 ```
+
+### Sending an email
+---
+
+You can send an email with the chosen service via the `Email::send` method.
+
+An associative array must be passed with the email definition.
+
+```php
+Email::send([
+  'to'       =>  'info@shield.com',
+  'from'     =>  'Tony <tony@starkindustries.com>',
+  'subject'  =>  'About your proposal...',
+  'message'  =>  '<b>NOT</b> interested.',
+]);
+```
+
+### Email address formats
+---
+
+The `to` and `from` properties accepts one or an array of email addresses in these formats :
+
+1. `user@host.com`
+1. `<user@host.com>`
+1. `Name Surname <user@host.com>`
