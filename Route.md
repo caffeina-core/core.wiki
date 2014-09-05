@@ -148,3 +148,17 @@ Route::on('/hello',function(){
 // Run the route dispatcher.
 Route::dispatch();
 ```
+
+
+### Route can't find a match. (HTTP 404)
+---
+
+When no routes matches the current request, the `404` event is triggered.
+
+You can append a view to the `Response` to show a courtesy page.
+
+```php
+Event::on(404,function(){
+  Response::html( View::from('404') );
+});
+```
