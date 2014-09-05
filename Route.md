@@ -159,6 +159,6 @@ You can append a view to the `Response` to show a courtesy page.
 
 ```php
 Event::on(404,function(){
-  Response::html( View::from('404') );
+  Response::html( View::from('errors/404') );
 });
 ```
