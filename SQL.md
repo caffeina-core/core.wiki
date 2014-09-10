@@ -1,4 +1,3 @@
-
 The [[SQL]] module expose a shorthand for common database methods extending the PDO layer.
 
 ### Bind to database
@@ -102,3 +101,16 @@ SQL::update('users',[
 ]);
 ```
 
+
+### Debug queries
+---
+
+You can bind a function to the `core.sql.query` event for listening every executed query. 
+
+```php
+Event::on('core.sql.query',function($query,$params,$statement){
+  echo "SQL Query  : $query \n";
+  echo "Parameters : ", print_r($params,true), "\n";
+  echo "Success    : ", ($statement?'Yes':'No'), "\n";
+});
+```
