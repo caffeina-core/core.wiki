@@ -10,6 +10,13 @@ Connection is lazy-loaded at the first database access.
 SQL::connect('mysql:host=localhost;dbname=test','root','password');
 ```
 
+The event `core.sql.connect` si fired upon database connection.
+
+```php
+Event::on('core.sql.connect',function(){
+  SQL::exec('SET NAMES "UTF8"');
+});
+```
 ### Execute a SQL statement
 ---
 
