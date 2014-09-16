@@ -35,6 +35,16 @@ $user_is_registered = !!SQL::value('SELECT 1 FROM `users` WHERE username = :usr_
 ```
 
 
+### Retrieve a single row
+---
+
+The `single` method executes the query, with the optional parameters and runs the passed callback with the current row object.
+
+```php
+SQL::single('SELECT username, points FROM `rankings` LIMIT 1',function($rank){
+  echo 'The Winner is : ',$rank->username,' with ',$rank->points,' points!';
+});
+```
 ### Retrieve rows
 ---
 
