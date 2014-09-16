@@ -111,6 +111,8 @@ If the current request doesn't match the group URL pattern, relative routes defi
 
 This feature can be used for response-time optimization and for mounting route trees to a dynamic URL prefix.
 
+You can define *nested route groups*.
+
 **Examples:**
 
 *** Admin section ***
@@ -131,7 +133,19 @@ Route::group('/admin',function(){
     Route::on('/logout',function(){
        // handle logout
     });
-    
+
+    Route::group('/dashboard',function(){
+
+      Route::on('/',function(){
+         // Dashboard
+      });
+
+      Route::on('/details',function(){
+         // Dashboard Details
+      });
+
+    });
+
 });
 ```
 
