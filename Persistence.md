@@ -16,7 +16,7 @@ class User {
 // Enable persistence defining the target database table
 User::persistOn('users',[
   'key' => 'id'  // The primary key, 'id' is the default.
-])
+]);
 
 $me = new User();
 $me->id = 1000;
