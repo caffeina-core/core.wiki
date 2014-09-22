@@ -22,6 +22,7 @@
 - [[Options]] : Loads and merge options from various formats
 - [[Module]] : Extends class with new methods
 - [[Password]] : Create/Verify secure password hashes
+- [[Persistence]] : Provides to a class a way to persist data on a Database
 - [[Redirect]] : Redirect the request agent to other locations
 - [[Request]] : Retrieve input data
 - [[Response]] : Wrap headers/body HTTP/CLI response
