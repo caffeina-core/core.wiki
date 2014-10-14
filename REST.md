@@ -33,7 +33,7 @@ Example:
 ```php
 REST::expose('post',[
   'create'  => function()   { return SQL::insert('posts', Input::data()); },
-  'read'    => function($id){ return SQL::single('select * from posts', $id); },
+  'read'    => function($id){ return SQL::single('select * from posts where id=:id', ['id'=>$id]); },
   'update'  => function($id){ return SQL::update('posts', ['id'=>$id] + Input::data()); },
   'delete'  => function($id){ return SQL::delete('posts', $id); },
   'list'    => function()   { return SQL::each('select * from posts'); },
