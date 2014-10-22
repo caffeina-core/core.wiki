@@ -8,14 +8,16 @@ The `valid` method check passed keys with the defined methods, in cascade.
 > The methods are a ordered priority list separated by `|`. You can pass comma separated `,` parameters to a method with the `methodname:param1,param2,"param string 3"` syntax.
 
 ```php
-$errors = Check::valid([
+if (!Check::valid([
   'username' => 'required',
   'email'    => 'required | email',
   'age'      => 'required | numeric | in_range:18,90',
   'phone'    => 'numeric',
-], $data_to_validate);
-
-if($errors) echo "Errors: " . print_r($errors,true); else echo "OK!";
+], $data_to_validate)){
+   echo "Errors: " . print_r(Check::errors(),true);
+} else {
+   echo "OK!";
+}
 ```
 
 
@@ -65,3 +67,17 @@ Check::method('in_range', function($value,$min,$max){
 `words` | `limit` | There must be less or equal than `limit` words.
 `length` | `limit` | There must be less or equal than `limit` characters.
 `range` | `min` , `max` | The value is must be between or equal to [ `min` , `max` ] range
+`true` | | The value must be true (check PHP manual for trueness evaluation)
+`false` | | The value must be false (check PHP manual for trueness evaluation)
+`same_as` | `field_name` | The value must be the same as the `field_name` value
+
+
+Example:
+
+```php
+Check::valid([
+  'username'    => 'required',
+  'password'    => 'required',
+  'password_v'  => 'required | same_as:password',
+], Request::data()) || echo "Errors: " . print_r(Check::errors(),true);
+```
