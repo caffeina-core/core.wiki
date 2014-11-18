@@ -5,9 +5,10 @@
 
 ## Table of Contents
 
-- [[CLI]] : Route commands to functions
 - [[Cache]] : Save time-consuming data
 - [[Check]] : Validate data
+- [[CLI]] : Route commands to functions
+- [[CSV]] : Comma Separated Values tools
 - [[Dictionary]] : Key-Value repository
 - [[Email]] : Send messages via Email services
 - [[Error]] : Handle errors
