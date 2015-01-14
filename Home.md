@@ -9,6 +9,7 @@
 - [[Check]] : Validate data
 - [[CLI]] : Route commands to functions
 - [[CSV]] : Comma Separated Values tools
+- [[Defer]] : Execute code after closing the client connection
 - [[Dictionary]] : Key-Value repository
 - [[Email]] : Send messages via Email services
 - [[Error]] : Handle errors
