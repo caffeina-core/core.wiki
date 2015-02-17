@@ -1,42 +1,33 @@
-The [[File]] module expose utilities for working with files.
+The [[File]] module expose utilities for working with virtual filesystems.
 
-
-### Read content
+### Mounting Virtual Filesystems
 ---
 
-```php
-$content = File::read('./myfile.txt');
-```
-
-### Write content
----
+You can register a Virtual Filesystem (VFS) handler via the `mount` method.
 
 ```php
-File::write('./export.txt',$output);
+File::mount($alias, $driver, $options = null)
 ```
 
-### Append content
----
+The simplest VFS is `memory`, a non-persistent temporary filesystem.
 
 ```php
-File::append('./test.log',"An entry.");
+// Mount memory VFS to 'mem' handle
+File::mount('mem','memory');
 ```
 
-### Search files
----
+If a VFS needs some options for setup you can pass them via a dictionary.
+
+For example, the `native` VFS, who maps an OS Filesystem path to an handle, needs the base path to be used as its root.
 
 ```php
-$recursive = true;
-foreach ( File::search(__DIR__,'*.jpg',$recursive) as $path ) {
-  echo $path, "\n";
-}
-```
+// Mount temp directory to 'tmp' handle
+File::mount('tmp','native', [
+    'root' => sys_get_temp_dir(),
+]);
 
-```
-/usr/local/test/1.jpg
-/usr/local/test/imgs/1.jpg
-/usr/local/test/imgs/2.jpg
-/usr/local/test/imgs/other/1.jpg
-/usr/local/test/imgs/other/2.jpg
-/usr/local/test/imgs/other/3.jpg
+// Mount ./app/uploads directory to 'uploads' handle
+File::mount('uploads','native', [
+    'root' => __DIR__.'/app/uploads',
+]);
 ```
