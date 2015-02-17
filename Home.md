@@ -14,7 +14,7 @@
 - [[Email]] : Send messages via Email services
 - [[Error]] : Handle errors
 - [[Event]] : Execute code on events
-- [[File]] : Utility for accessing stored data on filesystem
+- [[File]] : Utility for accessing stored data on virtual filesystems
 - [[Filters]] : Overrides values
 - [[Hash]] : Hashes object, arrays, strings
 - [[HTTP]] : HTTP client
