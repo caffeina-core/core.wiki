@@ -115,7 +115,7 @@ You can define *nested route groups*.
 
 **Examples:**
 
-*** Admin section ***
+**Admin section**
 
 ```php
 Route::group('/admin',function(){
@@ -146,6 +146,57 @@ Route::group('/admin',function(){
 
     });
 
+});
+```
+
+### Route middlewares
+---
+You can append a list of middlewares `before` and `after` a Route, or a RouteGroup.
+
+> If a middleware returns `false` the entire route execution halts.
+
+Middlewares can be chained, the `before`s will be executed in *reverse declaration order* (FIFO), the `after`s in  *direct declaration order* (LIFO).
+
+
+```php
+Route::on('/',
+	"[TEST]"
+)
+->before(function(){
+    echo "(B1)";
+})
+->before(function(){
+    echo "(B2)";
+})
+->after(function(){
+    echo "(A1)";
+})
+->after(function(){
+    echo "(A2)";
+});
+```
+
+Gives this output :
+
+```
+(B2)(B1)[TEST](A1)(A2)
+```
+
+You can apply a middleware to multiple routes a single time using a RouteGroup :
+
+```php
+Route::group('/private',function(){
+    
+    Route::on('/', ... );
+    Route::on('/dashboard', ... );
+    Route::on('/profile', ... );
+    Route::on('/settings', ... );
+
+})->before(function(){
+    if ( ! user_authorized() ) {
+        Response::error(403,"Forbidden");
+        return false;
+    }
 });
 ```
 
