@@ -233,13 +233,18 @@ Event::on(404,function(){
 
 Instead of the rendering callback, you can also pass a string or a view, for direct rendering.
 
+**Closure**
+
 ```php
 Event::on('/',function(){
   Response::html( View::from('index') );
 });
 ```
+```
+<h1>I'm the index!</h1>
+```
 
-View :
+**A `View`**
 
 ```php
 Event::on('/', View::from('index') );
@@ -248,12 +253,23 @@ Event::on('/', View::from('index') );
 <h1>I'm the index!</h1>
 ```
 
-String _(not a callable one)_ :
+**A string _(not a callable one)_**
 
 ```php
 Event::on('/', 'Not a callable string' );
 ```
-
 ```
 Not a callable string
+```
+
+**An object**
+
+```php
+Event::on('/',(object)[
+  'alpha' => 123,
+  'beta'  => [1,2,3]
+]);
+```
+```
+{"alpha":123,"beta":[1,2,3]}
 ```
