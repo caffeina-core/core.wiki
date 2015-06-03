@@ -227,3 +227,33 @@ Event::on(404,function(){
   Response::html( View::from('errors/404') );
 });
 ```
+
+### Render shortcuts
+---
+
+Instead of the rendering callback, you can also pass a string or a view, for direct rendering.
+
+```php
+Event::on('/',function(){
+  Response::html( View::from('index') );
+});
+```
+
+View :
+
+```php
+Event::on('/', View::from('index') );
+```
+```
+<h1>I'm the index!</h1>
+```
+
+String _(not a callable one)_ :
+
+```php
+Event::on('/', 'Not a callable string' );
+```
+
+```
+Not a callable string
+```
