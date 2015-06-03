@@ -236,8 +236,8 @@ Instead of the rendering callback, you can also pass a string or a view, for dir
 **Closure**
 
 ```php
-Event::on('/',function(){
-  Response::html( View::from('index') );
+Route::on('/',function(){
+  return View::from('index');
 });
 ```
 ```
@@ -247,7 +247,7 @@ Event::on('/',function(){
 **A `View`**
 
 ```php
-Event::on('/', View::from('index') );
+Route::on('/', View::from('index') );
 ```
 ```
 <h1>I'm the index!</h1>
@@ -256,7 +256,7 @@ Event::on('/', View::from('index') );
 **A string _(not a callable one)_**
 
 ```php
-Event::on('/', 'Not a callable string' );
+Route::on('/', 'Not a callable string' );
 ```
 ```
 Not a callable string
@@ -265,7 +265,7 @@ Not a callable string
 **An object**
 
 ```php
-Event::on('/',(object)[
+Route::on('/',(object)[
   'alpha' => 123,
   'beta'  => [1,2,3]
 ]);
