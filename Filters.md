@@ -48,6 +48,24 @@ You can apply a filter to a value via the `with` method.
 Filter::with('title','This was a triumph')
 ```
 
+Multiple fallback keys can be passed, the first non-empty queue will be used for the current filter.
+
+```php
+Filter::with(["document.title", "title"],'This was a triumph')
+```
+
+Example :
+
+```php
+Filter::add("title", "strtoupper");
+echo Filter::with(["document.title", "title"],'This was a triumph');
+```
+
+```
+THIS WAS A TRIUMPH
+```
+
+
 **Example**
 
 ```php
