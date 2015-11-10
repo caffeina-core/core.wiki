@@ -48,24 +48,6 @@ You can apply a filter to a value via the `with` method.
 Filter::with('title','This was a triumph')
 ```
 
-Multiple fallback keys can be passed, the first non-empty queue will be used for the current filter.
-
-```php
-Filter::with(["document.title", "title"],'This was a triumph')
-```
-
-Example :
-
-```php
-Filter::add("title", "strtoupper");
-echo Filter::with(["document.title", "title"],'This was a triumph');
-```
-
-```
-THIS WAS A TRIUMPH
-```
-
-
 **Example**
 
 ```php
@@ -80,4 +62,35 @@ Filter::add('title',function($title){
 echo Filter::with('title','This was a triumph');
 
 // THIS WAS A TRIUMPH!
+```
+
+Multiple fallback keys can be passed, the first non-empty queue will be used for the current filter.
+
+```php
+Filter::with(["document.title", "title"],'This was a triumph')
+```
+
+**Example**
+
+```php
+Filter::add("title", "strtoupper");
+echo Filter::with(["document.title", "title"],'This was a triumph');
+```
+
+The `title` filter will be executed instead of the empty `document.title`.
+
+```
+THIS WAS A TRIUMPH
+```
+
+```php
+Filter::add("title", "strtoupper");
+Filter::add("document.title", "str_rot13");
+echo Filter::with(["document.title", "title"],'This was a triumph');
+```
+
+Here the `document.title` filter will be executed instead of `title`.
+
+```
+Guvf jnf n gevhzcu
 ```
