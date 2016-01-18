@@ -109,15 +109,17 @@ SQL::update('users',[
 ### Delete a single row
 ---
 
-The `update` method is used to change a single row data, passed as an associative array.
+The `delete` method is used to remove a single row data.
 
 ```php
-SQL::update('users',[
-  'id'       => 321,
-  'name'     => 'King Stannis Baratheon',
-]);
+SQL::delete( 'users', [ 321, 432 ] );
 ```
 
+You can also override the name of the primary key column as the third function parameter, default is `id`
+
+```php
+SQL::delete( 'users', [ 'mario@rossi.it', 'sara@rossi.it' ], 'email' );
+```
 
 ### Debug queries
 ---
