@@ -1,5 +1,7 @@
 The [[REST]] module allow you to expose a resource via CRUD methods mapped to a RESTful API.
 
+You must require the [API Core Bundle](/caffeina-core/api).
+
 ### Expose a resource
 ---
 
