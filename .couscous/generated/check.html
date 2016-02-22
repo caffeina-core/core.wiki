@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Check]] module allow you to validate data in a easy way.</p>
+<h3 id="validate-data">Validate data</h3>
+<hr />
+<p>The <code>valid</code> method check passed keys with the defined methods, in cascade.</p>
+<blockquote>
+<p>The methods are a ordered priority list separated by <code>|</code>. You can pass comma separated <code>,</code> parameters to a method with the <code>methodname:param1,param2,"param string 3"</code> syntax.</p>
+</blockquote>
+<pre><code class="language-php">if (!Check::valid([
+  'username' =&gt; 'required',
+  'email'    =&gt; 'required | email',
+  'age'      =&gt; 'required | numeric | in_range:18,90',
+  'phone'    =&gt; 'numeric',
+], $data_to_validate)){
+   echo "Errors: " . print_r(Check::errors(),true);
+} else {
+   echo "OK!";
+}</code></pre>
+<h3 id="define-a-validation-method">Define a validation method</h3>
+<hr />
+<p>You can define a validation method via the <code>Check::method($name, callable $callback)</code> method.</p>
+<pre><code class="language-php">Check::method('required', function($value){
+  return empty($value) ? 'This data is required.' : true;
+});</code></pre>
+<blockquote>
+<p>You can pass multiple methods in a single call via a <code>name =&gt; callback</code> associative array.</p>
+</blockquote>
+<p>Methods are initialized on-demand, so it's preferable to define them in the <code>core.check.init</code> event.</p>
+<pre><code class="language-php">Event::on('core.check.init',function(){
+  Check::method('required', function($value){
+    return empty($value) ? 'This data is required.' : true;
+  });
+});</code></pre>
+<p>Validation methods can have parameters passed to them, you can define them after the first one which is always the full value.</p>
+<pre><code class="language-php">Check::method('in_range', function($value,$min,$max){
+  return (($value&gt;=$min)&amp;&amp;($value&lt;=$max)) ? true : "This value must be in [$min,$max] range.";
+});</code></pre>
+<h3 id="built-in-methods">Built-in methods</h3>
+<hr />
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Parameters</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required</code></td>
+<td></td>
+<td>The value is required <em>(int(0) is accepted)</em></td>
+</tr>
+<tr>
+<td><code>alphanumeric</code></td>
+<td></td>
+<td>The value must contains only alphanumeric characters <em>(RegEx: \w)</em></td>
+</tr>
+<tr>
+<td><code>numeric</code></td>
+<td></td>
+<td>The value must be a number</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td></td>
+<td>The value must be a valid email</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td></td>
+<td>The value must be a valid URL</td>
+</tr>
+<tr>
+<td><code>max</code></td>
+<td><code>limit</code></td>
+<td>The value must be less than <code>limit</code></td>
+</tr>
+<tr>
+<td><code>min</code></td>
+<td><code>limit</code></td>
+<td>The value must be greater than <code>limit</code></td>
+</tr>
+<tr>
+<td><code>words</code></td>
+<td><code>limit</code></td>
+<td>There must be less or equal than <code>limit</code> words.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td><code>limit</code></td>
+<td>There must be less or equal than <code>limit</code> characters.</td>
+</tr>
+<tr>
+<td><code>range</code></td>
+<td><code>min</code> , <code>max</code></td>
+<td>The value is must be between or equal to [ <code>min</code> , <code>max</code> ] range</td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td></td>
+<td>The value must be true (check PHP manual for trueness evaluation)</td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td></td>
+<td>The value must be false (check PHP manual for trueness evaluation)</td>
+</tr>
+<tr>
+<td><code>same_as</code></td>
+<td><code>field_name</code></td>
+<td>The value must be the same as the <code>field_name</code> value</td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<pre><code class="language-php">Check::valid([
+  'username'    =&gt; 'required',
+  'password'    =&gt; 'required',
+  'password_v'  =&gt; 'required | same_as:password',
+], Request::data()) || echo "Errors: " . print_r(Check::errors(),true);</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

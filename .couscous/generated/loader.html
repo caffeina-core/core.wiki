@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Loader]] module allow you easy enable class autoloading.</p>
+<h3 id="register-the-class-loader">Register the class loader</h3>
+<hr />
+<p>The Loader module automatically register itself by simply including the <code>Loader.php</code> file.</p>
+<p>If you installed core via composer it's already registered upon <code>vendor/autoload.php</code> inclusion.</p>
+<h3 id="add-a-class-path">Add a class path</h3>
+<hr />
+<p>The simplest way to retrieve a value from cache is via the <code>get</code> method.</p>
+<pre><code class="language-php">Loader::addPath('/path/to/my/classes');</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

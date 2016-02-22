@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Error]] module allow you catch and manage errors.</p>
+<h3 id="starting-the-error-handler">Starting the error handler</h3>
+<hr />
+<p>You can start the error handler via the <code>capture</code> method.</p>
+<pre><code class="language-php">Error::capture();</code></pre>
+<p>From now on errors are converted to <code>ErrorExceptions</code> and routed to the handler which dispatches them in <code>core.error.*</code> events, filtered by kind.</p>
+<p>You can bind directly to these events via the special <code>Error::on*</code> methods.</p>
+<pre><code class="language-php">Event::on('core.error.warning',function($exception){
+  syslog(LOG_WARNING,$exception-&gt;getMessage());
+});</code></pre>
+<p>Preferred shortcut :</p>
+<pre><code class="language-php">Error::onWarning(function($exception){
+  syslog(LOG_WARNING,$exception-&gt;getMessage());
+});</code></pre>
+<p>These are the error mapping rules:</p>
+<table>
+<thead>
+<tr>
+<th>ErrorType</th>
+<th>Gravity</th>
+<th>Event</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E_NOTICE</code></td>
+<td>Informational</td>
+<td><code>core.error.notice</code></td>
+<td><code>Error::onNotice</code></td>
+</tr>
+<tr>
+<td><code>E_USER_NOTICE</code></td>
+<td>Informational</td>
+<td><code>core.error.notice</code></td>
+<td><code>Error::onNotice</code></td>
+</tr>
+<tr>
+<td><code>E_STRICT</code></td>
+<td>Informational</td>
+<td><code>core.error.notice</code></td>
+<td><code>Error::onNotice</code></td>
+</tr>
+<tr>
+<td><code>E_WARNING</code></td>
+<td>Warning</td>
+<td><code>core.error.warning</code></td>
+<td><code>Error::onWarning</code></td>
+</tr>
+<tr>
+<td><code>E_USER_WARNING</code></td>
+<td>Warning</td>
+<td><code>core.error.warning</code></td>
+<td><code>Error::onWarning</code></td>
+</tr>
+<tr>
+<td><code>E_USER_ERROR</code></td>
+<td>Fatal</td>
+<td><code>core.error.fatal</code></td>
+<td><code>Error::onFatal</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every error will be <strong>also</strong> dispatched via the <code>core.error</code> event. You can bind directly to this event via the <code>Error::onAny</code> method.</p>
+<blockquote>
+<p>If a single error handler returns <code>true</code>, the current error will be silenced and not propagated any more.</p>
+</blockquote>
+<h3 id="setting-the-display-mode">Setting the display mode</h3>
+<hr />
+<p>Errors can be displayed with various formats:</p>
+<table>
+<thead>
+<tr>
+<th>Modes</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Error::SIMPLE</code></td>
+<td>Prints the error message in plain text</td>
+<td><code>Notice: undefined variable x.</code></td>
+</tr>
+<tr>
+<td><code>Error::HTML</code></td>
+<td>Prints the error message wrapped in html</td>
+<td><code>&lt;pre class="app error"&gt;&lt;code&gt;Notice: undefined variable x.&lt;/code&gt;&lt;/pre&gt;</code></td>
+</tr>
+<tr>
+<td><code>Error::SILENT</code></td>
+<td>Don't print anything</td>
+</tr>
+<tr>
+<td><code>Error::JSON</code></td>
+<td>Print a JSON string of an error envelope</td>
+<td><code>{"error":"Notice: undefined variable x."}</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-php">Error::mode(Error::HTML);</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

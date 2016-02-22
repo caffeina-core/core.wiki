@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Response]] module wrap and handles the payload sended to the request agent.</p>
+<h3 id="appending-data-to-the-response">Appending data to the response</h3>
+<hr />
+<p>Append a string to the response buffer via the <code>add</code> method.</p>
+<pre><code class="language-php">Response::add('Hello world!');</code></pre>
+<h3 id="changing-the-content-type">Changing the content type</h3>
+<hr />
+<p>The <code>type</code> method accepts a MIME type string (or a <code>Response::TYPE_*</code> constant) for the body content type.</p>
+<pre><code class="language-php">Response::send();</code></pre>
+<h3 id="adding-an-header-to-the-response">Adding an header to the response</h3>
+<hr />
+<p>The <code>header($name, $value)</code> method set an header for being sended to the request agent.</p>
+<pre><code class="language-php">Response::header('Authorization','Bearer mF_9.B5f-4.1JqM');</code></pre>
+<pre><code>Authorization: Bearer mF_9.B5f-4.1JqM</code></pre>
+<h3 id="get-all-defined-headers">Get all defined headers</h3>
+<hr />
+<pre><code class="language-php">$response_headers = Response::headers();</code></pre>
+<h3 id="get-response-body">Get response body</h3>
+<hr />
+<pre><code class="language-php">$response_body = Response::body();</code></pre>
+<h3 id="set-the-entire-response-body">Set the entire response body</h3>
+<hr />
+<p>You can set the entire response body by passing a parameter to the <code>body</code> method.</p>
+<pre><code class="language-php">Response::body($new_body);</code></pre>
+<h3 id="set-the-http-response-status">Set the HTTP response status</h3>
+<hr />
+<p>You can set the HTTP response status with the <code>status</code> method.</p>
+<pre><code class="language-php">Response::status(401);</code></pre>
+<p>The <code>error($code, $message='')</code> method is used to pass errors. </p>
+<blockquote>
+<p>This method triggers the <code>core.response.error</code> event.</p>
+</blockquote>
+<pre><code class="language-php">Response::error(401, "User not authorized");</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

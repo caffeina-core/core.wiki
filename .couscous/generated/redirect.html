@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Redirect]] module handles request agent redirection to other locations.</p>
+<h3 id="http-redirect">HTTP Redirect</h3>
+<hr />
+<p>A simple <code>Location</code> header redirection can be achieved via the <code>Redirect::to($url)</code> method. </p>
+<pre><code class="language-php">if ( ! Session::get('loggedUser') ) Redirect::to('/login');</code></pre>
+<p><strong>Warning :</strong></p>
+<blockquote>
+<p>The <code>to</code> method performs an immediate exit.</p>
+</blockquote>
+<h3 id="javascript-redirect">JavaScript Redirect</h3>
+<hr />
+<p>The <code>Redirect::viaJavaScript($url)</code> method send to the browser a script for <code>location</code> redirection.</p>
+<pre><code class="language-php">Redirect::viaJavaScript('/login');</code></pre>
+<p>This outputs :</p>
+<pre><code class="language-html">&lt;script&gt;location.href="/login"&lt;/script&gt;</code></pre>
+<blockquote>
+<p>If the optional boolean parameter <code>$parent</code> is passed as <code>true</code> the <code>parent.location</code> object is used. This is useful for redirecting inside iframes, like in Facebook Page Tab apps.</p>
+</blockquote>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

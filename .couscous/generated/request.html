@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>Handles the HTTP [[request]] for the current execution.</p>
+<h3 id="getting-an-input-parameter">Getting an input parameter</h3>
+<hr />
+<p>Inputs passed to the request can be retrieved with the <code>Request::input($key=null, $default=null)</code> method.</p>
+<p>The function searches for an input named <code>$key</code> in the <code>$_REQUEST</code> superglobal, if not found returns the <code>$default</code> value passed (resolved if <code>$default</code> is callable).</p>
+<p>If you call <code>Request::input()</code> it will returns an associative array of all <code>$_REQUEST</code> content.</p>
+<p><code>$_GET</code>, <code>$_POST</code>, <code>$_FILES</code>, <code>$_COOKIE</code> can be accessed directly with the <code>Request::get/post/files/cookie</code> methods.</p>
+<pre><code class="language-php">echo "Hello, ", Request::input('name','Friend'), '!';</code></pre>
+<pre><code>GET /?name=Alyx</code></pre>
+<pre><code>Hello, Alyx!</code></pre>
+<h3 id="getting-the-url--uri">Getting the URL / URI</h3>
+<hr />
+<p>The <code>Request::URL()</code> method returns the current request URL, complete with host and protocol.</p>
+<p>The <code>Request::URI()</code> method returns the current request URL, without host and protocol and relative to the front controller path.</p>
+<pre><code>DocumentRoot : /web/mysite.com/public
+Front Controller Path : /web/mysite.com/public/foo/bar/index.php
+
+Request::URL() –&gt; http://mysite.com/foo/bar/someroute
+Request::URI() –&gt; /someroute</code></pre>
+<h3 id="getting-the-http-method">Getting the HTTP method</h3>
+<hr />
+<p>The <code>Request::method()</code> method returns the current request HTTP method, lowercase.</p>
+<pre><code class="language-php">echo Request::method();</code></pre>
+<pre><code>get</code></pre>
+<h3 id="getting-rawjson-data">Getting RAW/JSON data</h3>
+<hr />
+<p>If data was passed with the request, the method <code>Request::data($key=null, $default=null)</code> will retrieve all (if called with no parameters) data or a single property if <code>$key</code> is passed.</p>
+<p>If requested data was empty, <code>$default</code> will be returned (resolved if callable is passed).</p>
+<p>If request data is passed with the <code>Content-Type: application/json</code> header, will be automatically decoded.</p>
+<pre><code class="language-bash">POST /
+Content-Type: application/json
+
+{
+ "name": "Chell"
+}</code></pre>
+<pre><code class="language-php">print_r( Response::data() );</code></pre>
+<pre><code class="language-php">stdClass Object
+(
+    [name] =&gt; Chell
+)</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

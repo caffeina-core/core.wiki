@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[View]] module handles the rendering of templates via various engines.</p>
+<p>Core ships a vanilla PHP template engine ([[PHPView]]), you can find other bridges in the <a href="https://github.com/caffeina-core">caffeina-core</a> repository</p>
+<h3 id="init-view-engine">Init view engine</h3>
+<hr />
+<p>You can select a view engine with the <code>View::using($engine_instance)</code> method.</p>
+<pre><code class="language-php">View::using(new PHPView(__DIR__.'/templates'));</code></pre>
+<h3 id="create-a-view">Create a view</h3>
+<hr />
+<p>You can create a view object the <code>View::from($template_name)</code> factory method.</p>
+<p>The <code>$template_name</code> is the relative path of the template inside the template directory.</p>
+<blockquote>
+<p>Extension <strong>must be omitted</strong>, it's automatically handled by the engine.</p>
+</blockquote>
+<pre><code class="language-php">// Prepares /templates/index.php
+$index_page = View::from('index');
+
+// Prepares /templates/errors/404.error.php
+$error_page = View::from('errors/404.error');</code></pre>
+<h3 id="rendering-a-view">Rendering a view</h3>
+<hr />
+<p>A view renders itself when casted to a string.</p>
+<pre><code class="language-php">echo View::from('index');</code></pre>
+<h3 id="passing-data-to-a-view">Passing data to a view</h3>
+<hr />
+<p>You can pass data to a view via the <code>with(array $variables)</code> method.</p>
+<pre><code class="language-php">echo View::from('index')-&gt;with([
+  'title' =&gt; 'Index page',
+  'toc'   =&gt; [
+     'First',
+     'Second',
+     'Third',
+   ],
+]);</code></pre>
+<p>You can use the passed variables directly in the template (example uses the <a href="https://github.com/caffeina-core/twig">twig engine</a> )</p>
+<pre><code class="language-html">&lt;h1&gt;{{ title }}&lt;/h1&gt;
+&lt;ul&gt;
+ {% for item in toc %}
+   &lt;li&gt;{{ item }}&lt;/li&gt;
+ {% endfor %}
+&lt;/ul&gt;</code></pre>
+<p>Renders</p>
+<pre><code class="language-html">&lt;h1&gt;Index page&lt;/h1&gt;
+&lt;ul&gt;
+   &lt;li&gt;First&lt;/li&gt;
+   &lt;li&gt;Second&lt;/li&gt;
+   &lt;li&gt;Third&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<h3 id="create-a-view-with-parameters-shorthand">Create a view with parameters shorthand</h3>
+<hr />
+<p>As a shorthand you can pass parameters to the view directly to the <code>from</code> factory method.</p>
+<pre><code class="language-php">
+echo View::from('index',[
+  'title' =&gt; 'Index page',
+]);</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

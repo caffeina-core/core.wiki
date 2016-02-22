@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Cache]] module allow you to handle an object persistence between requests and store heavy-computing persistent data.</p>
+<h3 id="retrieve-a-value">Retrieve a value</h3>
+<hr />
+<p>The simplest way to retrieve a value from cache is via the <code>get</code> method.</p>
+<pre><code class="language-php">$shares = Cache::get('shares');</code></pre>
+<p>You can optionally pass a default value and an expire time. The dafault value can be either a mixed or a callable. If you pass the latter it will invoked and the returned value will be used as the default value.</p>
+<pre><code class="language-php">$help = Cache::get('help',true);
+
+$shares = Cache::get('shares',function(){
+   return calc_user_shares();
+});</code></pre>
+<p><strong>Important</strong>: When the default value is used (from a cache miss), the cache value will be setted.</p>
+<pre><code class="language-php">$value_generator = function(){
+    return time();
+};
+
+echo Cache::get('memento',$value_generator); // (Cache MISS) returned : 1389122001 ($value_generator called)
+echo Cache::get('memento',$value_generator); // (Cache HIT) returned : 1389122001
+echo Cache::get('memento',$value_generator); // (Cache HIT) returned : 1389122001
+</code></pre>
+<h3 id="setting-a-value">Setting a value</h3>
+<hr />
+<p>You can set a value for a key with the <code>set</code> method.</p>
+<pre><code class="language-php">Cache::set('friend_or_foe','friend');</code></pre>
+<p>You can pass an optional <code>expiration</code> parameter in seconds.</p>
+<pre><code class="language-php">Cache::set('friend_or_foe','friend',15); // Expire in 15 sec
+
+echo Cache::get('friend_or_foe'); // friend
+sleep(20);
+echo Cache::get('friend_or_foe'); // (no value)
+</code></pre>
+<h3 id="delete-a-cached-key">Delete a cached key</h3>
+<hr />
+<p>You can delete a cached key with the <code>delete</code> method.</p>
+<pre><code class="language-php">Cache::delete('friend_or_foe');</code></pre>
+<h3 id="flush-all-cached-keys">Flush all cached keys</h3>
+<hr />
+<p>You can delete all cached keys with the <code>flush</code> method.</p>
+<pre><code class="language-php">Cache::flush();</code></pre>
+<h3 id="check-if-a-key-is-cached">Check if a key is cached</h3>
+<hr />
+<p>You can delete a cached key with the <code>exists</code> method.</p>
+<pre><code class="language-php">if ( Cache::exists('user_info') ) { ... }</code></pre>
+<h3 id="incrementdecrement-a-value">Increment/Decrement a value</h3>
+<hr />
+<p>You can increment/decrement a cached key value with the <code>inc</code> and <code>dec</code> methods.</p>
+<p><strong>Example</strong></p>
+<pre><code class="language-php">Event::on('user.login',function(){
+    Cache::inc('user.logged');
+});
+
+Event::on('user.logout',function(){
+    Cache::dec('user.logged');
+});
+</code></pre>
+<p>Default inc/dec value is 1, you can however change it by passing the increment/decrement value as the second parameter of the inc/dec methods.</p>
+<pre><code class="language-php">Event::on('boss.killed',function(){
+    Cache::inc('user.score',1000);
+});</code></pre>
+<h3 id="changing-caching-strategydriver">Changing caching strategy/driver</h3>
+<hr />
+<p>You can choose the Cache driver via the <code>using</code> method. The optional second parameter is dictionary of init paramenters to pass to the selected driver.</p>
+<p>The default driver is <strong>Memory</strong>, a request-only persistent storage.</p>
+<p><strong>Example</strong></p>
+<pre><code class="language-php">// Use File-based caching
+Cache::using('File',[
+    'cache_dir' =&gt; __DIR__ . '/cache'
+]);</code></pre>
+<h3 id="enabledisable-cache">Enable/Disable cache</h3>
+<hr />
+<p>You can bybass all cache by passing <code>false</code> to the <code>Cache::enable</code> method.</p>
+<pre><code class="language-php">Cache::enabled(false);</code></pre>
+<p>A common use for this is for disabling cache in debug mode.</p>
+<pre><code class="language-php">Cache::enabled(!Options::get('debug',false));</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

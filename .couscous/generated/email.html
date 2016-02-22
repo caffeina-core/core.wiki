@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Email]] modules will allow you to send email messages via various services providers.</p>
+<h3 id="choosing-the-email-service">Choosing the email service</h3>
+<hr />
+<p>You can choose the Email service via the <code>using</code> method. The optional second parameter is dictionary of init paramenters to pass to the selected driver.</p>
+<p>The default driver is <strong>Native</strong>, the a service that uses the PHP <code>mail</code> function.</p>
+<pre><code class="language-php">Email::using('native');</code></pre>
+<p>Init a service with parameters :</p>
+<pre><code class="language-php">Email::using('SMTP',[
+  'host' =&gt; 'smtp.starkindustries.com',
+  'port' =&gt; 25,
+  'username' =&gt; 'tony',
+  'password' =&gt; 'pepperpotts',
+]);</code></pre>
+<h3 id="sending-an-email">Sending an email</h3>
+<hr />
+<p>You can send an email with the chosen service via the <code>Email::send</code> method.</p>
+<p>An associative array must be passed with the email definition.</p>
+<pre><code class="language-php">Email::send([
+  'to'       =&gt;  'info@shield.com',
+  'from'     =&gt;  'Tony &lt;tony@starkindustries.com&gt;',
+  'subject'  =&gt;  'About your proposal...',
+  'message'  =&gt;  '&lt;b&gt;NOT&lt;/b&gt; interested.',
+]);</code></pre>
+<h3 id="email-address-formats">Email address formats</h3>
+<hr />
+<p>The <code>to</code> and <code>from</code> properties accepts one or an array of email addresses in these formats :</p>
+<ol>
+<li><code>user@host.com</code></li>
+<li><code>&lt;user@host.com&gt;</code></li>
+<li><code>Name Surname &lt;user@host.com&gt;</code></li>
+</ol>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

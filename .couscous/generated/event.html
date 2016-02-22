@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Event]] module allow you to bind callbacks to custom events.</p>
+<h3 id="attach-an-handler">Attach an handler</h3>
+<hr />
+<p>You can attach an handler to a named event via the <code>on</code> method.</p>
+<pre><code class="language-php">Event::on('myevent',function(){
+   echo 'Hello, Friend!';
+});</code></pre>
+<p>Multiple handlers can be attached to the event, they will be sequentially executed when the event will be triggered.</p>
+<pre><code class="language-php">Event::on('my.event',function(){
+   echo 'First!';
+});
+
+Event::on('my.event',function(){
+   echo 'Second!';
+});</code></pre>
+<p>You can attach handlers to any event name.</p>
+<h3 id="trigger-an-event">Trigger an event</h3>
+<hr />
+<p>You can trigger an event via the <code>trigger</code> method.</p>
+<pre><code class="language-php">Event::trigger('my.event');</code></pre>
+<p>The <code>trigger</code> method will return an array containing the return values of all the handler attached to the event.</p>
+<p><strong>Example</strong></p>
+<pre><code class="language-php">Event::on('my.event',function(){
+   return 'Hello!';
+});
+
+Event::on('my.event',function(){
+   return time();
+});
+
+$results = Event::trigger('my.event');</code></pre>
+<p>The <code>$results</code> variable contains :</p>
+<pre><code class="language-php">array(2) {
+ [0]  =&gt;  string(6) "Hello!"
+ [1]  =&gt;  int(1389115191)
+}</code></pre>
+<p><code>NULL</code> will be returned if no handlers are attached to the event.</p>
+<p>You can run a trigger only one time with the <code>triggerOnce</code> method.</p>
+<h3 id="passing-parameters-to-event-handlers">Passing parameters to event handlers</h3>
+<hr />
+<p>You can pass a variable number of parameter to event handlers appending them after the event name in the <code>trigger</code> method.</p>
+<pre><code class="language-php">Event::on('eat',function($who,$what,$where){
+   echo "$who ate a $what, in the $where.";
+});
+
+Event::trigger('eat','Simon','Burrito','Kitchen');
+
+// Result : Simon ate a Burrito, in the Kitchen
+</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

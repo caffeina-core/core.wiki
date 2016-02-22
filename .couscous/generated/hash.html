@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Hash]] module allow you to make hashes of variables.</p>
+<h3 id="create-an-hash-from-a-value">Create an hash from a value</h3>
+<hr />
+<pre><code class="language-php">$data = [1,2,3];
+$hash = Hash::make($data);
+echo $hash;</code></pre>
+<pre><code>262bbc0aa0dc62a93e350f1f7df792b9</code></pre>
+<h3 id="verify-if-an-hash-matches-a-value">Verify if an hash matches a value</h3>
+<hr />
+<pre><code class="language-php">var_dump(
+  Hash::verify([1,2,3],'262bbc0aa0dc62a93e350f1f7df792b9'),
+  Hash::verify([1,2,3,4],'262bbc0aa0dc62a93e350f1f7df792b9')
+);</code></pre>
+<pre><code>bool(true)
+bool(false)</code></pre>
+<h3 id="create-an-hash-with-a-specified-algorithm">Create an hash with a specified algorithm</h3>
+<hr />
+<p>You can pass the hashing algorithm name as second optional parameter of the <code>make</code> method.</p>
+<pre><code class="language-php">$data = [1,2,3];
+$hash = Hash::make($data,'sha256');
+echo $hash;</code></pre>
+<pre><code>5a7c86cf345a733f16365dfaa43fe6b5dbf0d4cfb192fa3186b11795edaab62c</code></pre>
+<p>As shorthand, you can use the callStatic magic method and pass the alghoritm name as the method name.</p>
+<pre><code class="language-php">$data = [1,2,3];
+$hash = Hash::crc32($data);
+echo $hash;</code></pre>
+<pre><code>d109fdce</code></pre>
+<h3 id="list-all-registered-hashing-algorithms">List all registered hashing algorithms</h3>
+<hr />
+<pre><code class="language-php">print_r( Hash::methods() );</code></pre>
+<pre><code>Array
+(
+    [0] =&gt; md2
+    [1] =&gt; md4
+    [2] =&gt; md5
+    [3] =&gt; sha1
+    [4] =&gt; sha224
+    [5] =&gt; sha256
+    [6] =&gt; sha384
+    [7] =&gt; sha512
+    [8] =&gt; ripemd128
+    [9] =&gt; ripemd160
+    [10] =&gt; ripemd256
+    [11] =&gt; ripemd320
+    [12] =&gt; whirlpool
+    [13] =&gt; tiger128,3
+    [14] =&gt; tiger160,3
+    [15] =&gt; tiger192,3
+    [16] =&gt; tiger128,4
+    [17] =&gt; tiger160,4
+    [18] =&gt; tiger192,4
+    [19] =&gt; snefru
+    [20] =&gt; snefru256
+    [21] =&gt; gost
+    [22] =&gt; adler32
+    [23] =&gt; crc32
+    [24] =&gt; crc32b
+    [25] =&gt; fnv132
+    [26] =&gt; fnv164
+    [27] =&gt; joaat
+    [28] =&gt; haval128,3
+    [29] =&gt; haval160,3
+    [30] =&gt; haval192,3
+    [31] =&gt; haval224,3
+    [32] =&gt; haval256,3
+    [33] =&gt; haval128,4
+    [34] =&gt; haval160,4
+    [35] =&gt; haval192,4
+    [36] =&gt; haval224,4
+    [37] =&gt; haval256,4
+    [38] =&gt; haval128,5
+    [39] =&gt; haval160,5
+    [40] =&gt; haval192,5
+    [41] =&gt; haval224,5
+    [42] =&gt; haval256,5
+)</code></pre>
+<h3 id="check-if-you-can-use-an-algorithm">Check if you can use an algorithm</h3>
+<hr />
+<pre><code class="language-php">var_dump(
+  Hash::can('whirlpool'),
+  Hash::can('funny_encoding')
+);</code></pre>
+<pre><code>bool(true)
+bool(false)</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

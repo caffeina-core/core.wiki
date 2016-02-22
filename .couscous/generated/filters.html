@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Filters]] module allow you to permit user overrides to certain values.</p>
+<h3 id="adding-a-filter">Adding a filter</h3>
+<hr />
+<p>You can attach a filter function to a custom named group via the <code>add</code> method.</p>
+<pre><code class="language-php">Filter::add('title',function($title){
+   return strtoupper($title);
+});</code></pre>
+<p>Multiple calls to the same group attach multiple filter functions.</p>
+<h3 id="removing-a-filter">Removing a filter</h3>
+<hr />
+<p>You can remove an attached filter function to a custom named group via the <code>remove</code> method.</p>
+<pre><code class="language-php">$the_filter = function($title){
+   return strtoupper($title);
+};
+
+Filter::add('title',$the_filter);
+
+...
+
+Filter::remove('title',$the_filter);</code></pre>
+<p>You can remove all filters attached to a group by not passing the filter function.</p>
+<pre><code class="language-php">Filter::remove('title');</code></pre>
+<h3 id="applying-a-filter">Applying a filter</h3>
+<hr />
+<p>You can apply a filter to a value via the <code>with</code> method.</p>
+<pre><code class="language-php">Filter::with('title','This was a triumph')</code></pre>
+<p><strong>Example</strong></p>
+<pre><code class="language-php">Filter::add('title',function($title){
+   return strtoupper($title);
+});
+
+Filter::add('title',function($title){
+   return $title . '!';
+});
+
+echo Filter::with('title','This was a triumph');
+
+// THIS WAS A TRIUMPH!</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

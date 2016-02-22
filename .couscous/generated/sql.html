@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[SQL]] module expose a shorthand for common database methods extending the PDO layer.</p>
+<h3 id="bind-to-database">Bind to database</h3>
+<hr />
+<p>You can bind the SQL module to a database with a DSN (Data Source Name) string via the <code>connect</code> method.
+Connection is lazy-loaded at the first database access.</p>
+<pre><code class="language-php">SQL::connect('mysql:host=localhost;dbname=test','root','password');</code></pre>
+<p>The event <code>core.sql.connect</code> si fired upon database connection.</p>
+<pre><code class="language-php">Event::on('core.sql.connect',function(){
+  SQL::exec('SET NAMES "UTF8"');
+});</code></pre>
+<h3 id="execute-a-sql-statement">Execute a SQL statement</h3>
+<hr />
+<p>You can execute a SQL statement with the <code>exec</code> method. The query will be prepared and you can pass optional binding parameters as last function argument.</p>
+<pre><code class="language-php">SQL::exec('TRUNCATE TABLE `users`');
+
+SQL::exec('DELETE FROM `users` WHERE `age` &lt; 16');</code></pre>
+<h3 id="retrieve-a-single-value">Retrieve a single value</h3>
+<hr />
+<p>The <code>value</code> method executes the query, with the optional parameters and returns the first column of the first row of the results.</p>
+<pre><code class="language-php">$total_users = SQL::value('SELECT COUNT(1) FROM `users`');
+
+$user_is_registered = !!SQL::value('SELECT 1 FROM `users` WHERE username = :usr_name',[
+  'usr_name' =&gt; $username
+]);</code></pre>
+<h3 id="retrieve-a-single-row">Retrieve a single row</h3>
+<hr />
+<p>The <code>single</code> method executes the query, with the optional parameters and runs the passed callback with the current row object.</p>
+<pre><code class="language-php">SQL::single('SELECT username, points FROM `rankings` LIMIT 1',function($rank){
+  echo 'The Winner is : ',$rank-&gt;username,' with ',$rank-&gt;points,' points!';
+});</code></pre>
+<h3 id="retrieve-rows">Retrieve rows</h3>
+<hr />
+<p>The <code>each</code> method executes the query, with the optional parameters and runs the passed callback with the current row object for every row of the results.</p>
+<pre><code class="language-php">SQL::each('SELECT * FROM `users`',function($user){
+  echo '&lt;li&gt;&lt;a href="mailto:', $user-&gt;email ,'"&gt;', $user-&gt;name ,'&lt;/a&gt;&lt;/li&gt;';
+});</code></pre>
+<h3 id="retrieve-all-results">Retrieve all results</h3>
+<hr />
+<p>The <code>all</code> method is used to retrieve all results in a single call.</p>
+<pre><code class="language-php">echo json_encode( SQL::all('SELECT `name` , `email` FROM `users`') );</code></pre>
+<h3 id="insert-a-new-row">Insert a new row</h3>
+<hr />
+<p>The <code>insert</code> method is used to insert into a defined table a new row, passed as an associative array.</p>
+<pre><code class="language-php">$inserted_item_id = SQL::insert('users',[
+  'name'     =&gt; 'Stannis Baratheon',
+  'password' =&gt; 'im_the_one_true_king',
+]);</code></pre>
+<h3 id="update-a-single-row">Update a single row</h3>
+<hr />
+<p>The <code>update</code> method is used to change a single row data, passed as an associative array.</p>
+<pre><code class="language-php">SQL::update('users',[
+  'id'       =&gt; 321,
+  'name'     =&gt; 'King Stannis Baratheon',
+]);</code></pre>
+<p>You can also override the name of the primary key column as the third function parameter, default is <code>id</code></p>
+<pre><code class="language-php">SQL::update('users',[
+  'email'    =&gt; 'stannis@baratheon.com',
+  'name'     =&gt; 'King Stannis Baratheon',
+],'email');</code></pre>
+<h3 id="delete-a-single-row">Delete a single row</h3>
+<hr />
+<p>The <code>update</code> method is used to change a single row data, passed as an associative array.</p>
+<pre><code class="language-php">SQL::update('users',[
+  'id'       =&gt; 321,
+  'name'     =&gt; 'King Stannis Baratheon',
+]);</code></pre>
+<h3 id="debug-queries">Debug queries</h3>
+<hr />
+<p>You can bind a function to the <code>core.sql.query</code> event for listening every executed query. </p>
+<pre><code class="language-php">Event::on('core.sql.query',function($query,$params,$statement){
+  echo "SQL Query  : $query \n";
+  echo "Parameters : ", print_r($params,true), "\n";
+  echo "Success    : ", ($statement?'Yes':'No'), "\n";
+});</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

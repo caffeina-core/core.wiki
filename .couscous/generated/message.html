@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Message]] module allow you pass messages between requests.</p>
+<p>Getting a message (or all) delete them from session.</p>
+<pre><code class="language-php">Message::add('error',"This is an error.");
+Message::add('info',"Testing messages!.");
+Message::add('error',"Another error?.");
+
+var_dump(
+  Message::all('error'),
+  Message::all(),
+  Message::all() 
+);</code></pre>
+<pre><code>array(2) {
+  [0]=&gt; string(17) "This is an error."
+  [1]=&gt; string(14) "Another error?"
+}
+array(1) {
+  ["info"]=&gt; array(1) {
+    [0]=&gt; string(18) "Testing messages!."
+  }
+}
+array(0) {
+}</code></pre>
+<h3 id="add-a-message">Add a message</h3>
+<hr />
+<p>Messages must be registered to a container</p>
+<pre><code class="language-php">Message::add('error',"There was an error!");
+Message::add('error',"Another one!");</code></pre>
+<h3 id="get-all-messages">Get all messages</h3>
+<hr />
+<p>Get (and remove from stash) all the messages.</p>
+<pre><code class="language-php">$all_messages = Message::all();
+
+print_r(Message::all());</code></pre>
+<pre><code>false</code></pre>
+<h3 id="get-all-messages-of-a-kind">Get all messages of a kind</h3>
+<p>You can retrieve only messages of a specified container.</p>
+<pre><code class="language-php">foreach( Message::all('error') as $error ){
+  echo "$error\n";
+};</code></pre>
+<h3 id="clear-all-messages">Clear all messages</h3>
+<pre><code class="language-php">Message::clear();</code></pre>
+<h3 id="using-messages-in-views">Using messages in views</h3>
+<hr />
+<p>You can add a read-only accessor as a global view variable.</p>
+<pre><code class="language-php">View::addGlobal('Message', Message::readOnly() );</code></pre>
+<p>Now you can access messages directly in view templates via the <code>Message</code> global.</p>
+<pre><code class="language-html">{% for type,messages in Message.all() %}
+  {% for text in messages %}
+    &lt;div class="errors {{ type }}"&gt;{{ text }}&lt;/div&gt;
+  {% endfor %}
+{% endfor %}</code></pre>
+<p>The messages are one-shot only, only consumed they are deleted from the stash.</p>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

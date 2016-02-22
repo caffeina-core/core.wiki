@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Work]] module allow you to execute multiple jobs in parallel, via <a href="http://en.wikipedia.org/wiki/Cooperative_multitasking">cooperative multitasking</a>.</p>
+<p><strong>Notice:</strong></p>
+<blockquote>
+<p>This feature needs <a href="http://php.net/manual/it/language.generators.overview.php">Generators</a>, so PHP version must be at least 5.5 to be used, a fatal error is triggered if version requirement is not met.</p>
+</blockquote>
+<h3 id="add-a-worker">Add a worker</h3>
+<hr />
+<p>Workers must be generators, so the <code>yield</code> keywords must be present. When a worker is registered, an object of class <code>TaskCoroutine</code> is returned.</p>
+<pre><code class="language-php">Work::add(function(){
+  for ($i = 0; $i &lt;= 10; $i++) {
+    echo "Value: $i \n";
+    yield; // Pass control to other workers
+  }
+});</code></pre>
+<p>You can also assign a name to the worker : </p>
+<pre><code class="language-php">Work::add('the_counter',function(){
+  for ($i = 0; $i &lt;= 10; $i++) {
+    echo "Value: $i \n";
+    yield; // Pass control to other workers
+  }
+});</code></pre>
+<h3 id="run-and-resolve-all-workers">Run and resolve all workers</h3>
+<hr />
+<p>All registered workers will be executed and the method will release control after all of the workers have finished their job.</p>
+<pre><code class="language-php">Work::run();</code></pre>
+<h3 id="example">Example</h3>
+<hr />
+<pre><code class="language-php">Work::add(function(){
+  for ($i = 0; $i &lt;= 20; $i++) {
+    echo "A: $i \n";
+    yield;
+  }
+});
+
+Work::add(function(){
+  for ($i = 0; $i &lt;= 10; $i++) {
+    echo "B: $i \n";
+    yield;
+  }
+});
+
+// Run the workers
+Work::run();</code></pre>
+<p>Output:</p>
+<pre><code>A:0
+B:0
+A:1
+B:1
+A:2
+B:2
+A:3
+B:3
+A:4
+B:4
+A:5
+B:5
+A:6
+B:6
+A:7
+B:7
+A:8
+B:8
+A:9
+B:9
+A:10
+B:10
+A:11
+A:12
+A:13
+A:14
+A:15
+A:16
+A:17
+A:18
+A:19
+A:20</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

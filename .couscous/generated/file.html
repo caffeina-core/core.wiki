@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[File]] module expose utilities for working with virtual filesystems.</p>
+<h3 id="mounting-virtual-filesystems">Mounting Virtual Filesystems</h3>
+<hr />
+<p>You can register a Virtual Filesystem (VFS) handler via the <code>mount</code> method.</p>
+<pre><code class="language-php">File::mount($alias, $driver, $options = null)</code></pre>
+<p>The simplest VFS is <a href="#memory">memory</a>, a non-persistent temporary filesystem.</p>
+<pre><code class="language-php">// Mount memory VFS to 'mem' handle
+File::mount('mem','memory');</code></pre>
+<p>If a VFS needs some options for setup you can pass them via a dictionary.</p>
+<p>For example, the <a href="#native">native</a> VFS, who maps an OS Filesystem path to an handle, needs the base path to be used as its root.</p>
+<pre><code class="language-php">// Mount temp directory to 'tmp' handle
+File::mount('tmp','native', [
+    'root' =&gt; sys_get_temp_dir(),
+]);
+
+// Mount ./app/uploads directory to 'uploads' handle
+File::mount('uploads','native', [
+    'root' =&gt; __DIR__.'/app/uploads',
+]);</code></pre>
+<h3 id="virtual-filesystems">Virtual Filesystems</h3>
+<hr />
+<h4 id="memory">Memory</h4>
+<blockquote>
+<p>The Memory VFS is a volatile (non persistent) read/write temporary filesystem.</p>
+</blockquote>
+<h4 id="native">Native</h4>
+<blockquote>
+<p>The Native VFS is proxy for the OS provided filesystem.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Default</th>
+<th>Mandatory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>root</code></td>
+<td>The local filesystem root absolute path</td>
+<td><code>/</code></td>
+<td>NO</td>
+</tr>
+</tbody>
+</table>
+<h4 id="zip">ZIP</h4>
+<blockquote>
+<p>The ZIP VFS permits read/write access to the files inside a ZIP archive.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Default</th>
+<th>Mandatory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>root</code></td>
+<td>The absolute path of the ZIP archive</td>
+<td><code>TEMP-ZIP-ARCHIVE</code></td>
+<td>NO</td>
+</tr>
+</tbody>
+</table>
+<h3 id="file-operations">File Operations</h3>
+<hr />
+<h4 id="check-if-a-file-exists-">Check if a file exists : <code>File::exists($path)</code></h4>
+<pre><code class="language-php">if (! File::exists("assets://images/logo.png") ) echo "File not found.";</code></pre>
+<h4 id="read-a-file-">Read a file : <code>File::read($path)</code></h4>
+<pre><code class="language-php">$content = File::read("assets://images/logo.png");</code></pre>
+<h4 id="write-a-file-">Write a file : <code>File::write($path, $data)</code></h4>
+<pre><code class="language-php">File::write("assets://text/lorem.txt","Lorem Ipsum Dolor Sit Amet");</code></pre>
+<h4 id="append-to-a-file-">Append to a file : <code>File::append($path, $data)</code></h4>
+<pre><code class="language-php">File::append("assets://foobar.txt","Foo");
+File::append("assets://foobar.txt","Bar");
+
+echo File::read("assets://foobar.txt");
+// FooBar
+</code></pre>
+<h4 id="delete-a-file-">Delete a file : <code>File::delete($path)</code></h4>
+<pre><code class="language-php">File::delete("assets://useless_file.txt");</code></pre>
+<h4 id="moverename-a-file-">Move/Rename a file : <code>File::move($old_path, $new_path)</code></h4>
+<pre><code class="language-php">File::move("assets://files/old.txt", "assets://files/new.txt");</code></pre>
+<h4 id="searchlocate-">Search/Locate : <code>File::search($file_glob)</code></h4>
+<pre><code class="language-php">/**
+ * We have 2 mounted VFS : ["mem","assets"]
+ *  mem has the following tree :
+ *    - /test/alpha.txt
+ *    - /test/beta.png
+ *    - /info.txt
+ *    
+ *  assets has the following tree :
+ *    - /img/1.jpg
+ *    - /img/2.jpg
+ *    - /info.txt
+ */
+
+$texts = File::search("*.txt");</code></pre>
+<p><strong>Results:</strong></p>
+<pre><code class="language-json">[ 
+  "mem://test/alpha.txt",
+  "mem://info.txt"
+  "assets://info.txt"
+]</code></pre>
+<p>If a VFS handle is not provided an implicit search is resolved with the first result.
+The priority order is the mount order of the VFS.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-php">File::mount('mem-1','memory');
+File::mount('mem-2','memory');
+
+File::write('mem-2://test.txt',"MEMORY 2");
+File::write('mem-1://test.txt',"MEMORY 1");
+
+echo File::read('test.txt');</code></pre>
+<p><strong>Results:</strong></p>
+<pre><code class="language-json">MEMORY 1</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[CSV]] module allow you to read and write Comma Separated Value data.</p>
+<h3 id="open-a-csv-file">Open a CSV file</h3>
+<hr />
+<p>You can open a CSV file with the <code>CSV::open</code> factory. You can pass an optional separator or a format constant as a second parameter. Default value is <em>auto-guessing</em> of the separator.</p>
+<pre><code class="language-php">$csv = CSV::open('mydata.csv')-&gt;each(function($row){
+  print_r($row);
+});</code></pre>
+<h3 id="get-all-data-as-an-array">Get all data as an array</h3>
+<hr />
+<p>With a CSV object in read-mode, the <code>each</code> method will return all data if no parameters are passed to it.</p>
+<pre><code class="language-php">$all_data = CSV::open('mydata.csv')-&gt;each();</code></pre>
+<h3 id="read-a-single-row">Read a single row</h3>
+<hr />
+<p>With a CSV object in read-mode, the <code>read</code> method will return a single row from the CSV file.</p>
+<pre><code class="language-php">$my_data = CSV::open('mydata.csv');
+
+$first_row  = $my_data-&gt;read();
+$second_row = $my_data-&gt;read();</code></pre>
+<h3 id="create-a-new-csv-file">Create a new CSV file</h3>
+<hr />
+<p>You can create a CSV file with the <code>CSV::create</code> factory. You can pass an optional separator or a format constant as a second parameter. Default value is <code>CSV:STANDARD</code>, that is a comma <code>,</code> separated.</p>
+<pre><code class="language-php">$csv = CSV::create('characters.csv');</code></pre>
+<h3 id="write-rows-to-the-csv">Write rows to the CSV</h3>
+<hr />
+<p>With a CSV object in write-mode, the <code>write</code> method will accept an array or an object and will write it to the CSV file.</p>
+<p>The <code>schema</code> method defines the headers of the table to be written (if omitted the first row keys are used instead).</p>
+<p>When a schema is defined, every written row will be reordered and filtered to be coherent with it.</p>
+<pre><code class="language-php">$csv = CSV::create('characters.csv');
+
+$csv-&gt;schema(['name','surname','email']);
+
+$csv-&gt;write([
+  'email'   =&gt; 'punisher@nyc.com',
+  'name'    =&gt; 'Frank',
+  'surname' =&gt; 'Castle',
+]);
+
+$csv-&gt;write([
+  'name'    =&gt; 'King',
+  'surname' =&gt; 'Pin',
+  'dirty'   =&gt; 1234,
+  'email'   =&gt; 'the_kingpin@nyc.com',
+]);
+
+echo $csv;</code></pre>
+<p>Returns:</p>
+<pre><code>name,surname,email
+Frank,Castle,punisher@nyc.com
+King,Pin,the_kingpin@nyc.com</code></pre>
+<h3 id="convert-a-csv-file-to-a-defined-format">Convert a CSV file to a defined format</h3>
+<hr />
+<pre><code class="language-php">// Convert an unknown-CSV to an Excel compatible one.
+CSV::open('agents.csv')-&gt;convert('agents.xls',CSV::EXCEL);</code></pre>
+<p>This is pratically a shorthand for:</p>
+<pre><code class="language-php">$csv = CSV::create('agents.xls',CSV::EXCEL);
+CSV::open('agents.csv')-&gt;each(function($row) use ($csv) {
+  $csv-&gt;write($row);
+});</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

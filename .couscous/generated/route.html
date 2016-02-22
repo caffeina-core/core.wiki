@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Route]] module allow you to bind callbacks to HTTP requests.</p>
+<h3 id="url-mapping">URL mapping</h3>
+<hr />
+<p>You can define a route via the <code>on</code> method.</p>
+<pre><code class="language-php">Route::on('/hello',function(){
+   echo 'Hello, Friend!';
+});</code></pre>
+<p>This is the simplest form to define an <code>HTTP GET</code> route responding on URL <code>/hello</code>.
+You can map the same route to multiple request methods using the fluent api interface.</p>
+<pre><code class="language-php">Route::on('/hello')
+  -&gt;via('get','post')
+  -&gt;with(function(){
+     echo 'Hello, Friend!';
+  });</code></pre>
+<p>The <code>via</code> method accepts an array of string for handled HTTP request methods.</p>
+<p>The <code>with</code> method binds a callable function to the route.</p>
+<p>If you need to map various HTTP methods to different callbacks for a single URL <em>(like exposing a resource via a REST API)</em> the <code>map</code> method allows you to pass a <code>method</code> =&gt; <code>callback</code> dictionary.</p>
+<pre><code class="language-php">Route::map('/entity(/:id)/?',[
+    'get' =&gt; function($id=null){
+        // READ: fetch the $id element or all if $id === null
+    },
+    'post' =&gt; function($id=null){
+        // CREATE: build a new element
+    },
+    'put' =&gt; function($id=null){
+        // UPDATE: modify $id element's properties
+    },
+    'delete' =&gt; function($id=null){
+        // DELETE: delete $id element
+    },
+])</code></pre>
+<h3 id="url-pattern-matching-and-parameters-extraction">URL pattern matching and parameters extraction</h3>
+<hr />
+<p>The route pattern is essentially a Regular Expression with some slight differencies.</p>
+<p>The pattern is <strong>ALWAYS</strong> matched against the <strong>end</strong> of the <code>REQUEST_URI</code> parameter (stripped of the query string).</p>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>every <code>(...)</code> group becomes optional</li>
+<li>you can extract parameters via <code>:named_parameter</code></li>
+<li>the pattern can't contain the <code>#</code> character</li>
+</ul>
+<p><strong>Examples:</strong></p>
+<pre><code class="language-php">Route::on('/element(/:id)/?',function($id=null){
+    if (null === $id){
+        $result = get_all_elements();
+    } else {
+        $result = get_element_by_id($id);
+    }
+    print_r($result);
+});</code></pre>
+<p>In this example the optional (is in a <code>(...)</code> group) <code>:id</code> is extracted when present, and the route can be optionally terminated by a <code>/</code>.</p>
+<p>This route handles all of these request:</p>
+<ul>
+<li><code>/element</code></li>
+<li><code>/element/</code></li>
+<li><code>/element/123</code></li>
+<li><code>/element/123/</code></li>
+<li><code>/element/1919191</code></li>
+<li><code>/element/462635</code></li>
+<li>etc..</li>
+</ul>
+<p>But, as you can see, this example handles also <code>/element/fooo</code>.
+If we want to give format rules to an extracted parameters we can use the <code>rules</code> method.</p>
+<p>The <code>rules</code> method accepts a <code>named_parameter</code> =&gt; <code>regex</code> dictionary.</p>
+<p><code>rules([ 'parameter_name' =&gt; 'parameter_regex_pattern' ])</code></p>
+<p>We can strenghten the former example adding rules to the <code>id</code> parameter for accepting only integer values <em>(defined by the \d+ regex pattern)</em>.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-php">Route::on('/element(/:id)/?',function($id=null){
+    if (null === $id){
+        $result = get_all_elements();
+    } else {
+        $result = get_element_by_id($id);
+    }
+    print_r($result);
+})
+-&gt;rules([ 'id' =&gt; '\d+' ]);</code></pre>
+<h3 id="route-groups">Route groups</h3>
+<hr />
+<p>You can encapsulate routes based on a prefix pattern.
+If the current request doesn't match the group URL pattern, relative routes definition are <strong>not</strong> registered.</p>
+<p>This feature can be used for response-time optimization and for mounting route trees to a dynamic URL prefix.</p>
+<p>You can define <em>nested route groups</em>.</p>
+<p><strong>Examples:</strong></p>
+<p><strong>Admin section</strong></p>
+<pre><code class="language-php">Route::group('/admin',function(){
+
+    Route::on('/',function(){
+        echo "Admin Index";
+    });
+
+    Route::on('/login')
+    -&gt;via('get','post')
+    -&gt;with(function(){
+        // Handle login
+    });
+
+    Route::on('/logout',function(){
+       // handle logout
+    });
+
+    Route::group('/dashboard',function(){
+
+      Route::on('/',function(){
+         // Dashboard
+      });
+
+      Route::on('/details',function(){
+         // Dashboard Details
+      });
+
+    });
+
+});</code></pre>
+<h3 id="route-middlewares">Route middlewares</h3>
+<hr />
+<p>You can append a list of middlewares <code>before</code> and <code>after</code> a Route, or a RouteGroup.</p>
+<blockquote>
+<p>If a middleware returns <code>false</code> the entire route execution halts.</p>
+</blockquote>
+<p>Middlewares can be chained, the <code>before</code>s will be executed in <em>reverse declaration order</em> (FIFO), the <code>after</code>s in  <em>direct declaration order</em> (LIFO).</p>
+<pre><code class="language-php">Route::on('/',
+    "[TEST]"
+)
+-&gt;before(function(){
+    echo "(B1)";
+})
+-&gt;before(function(){
+    echo "(B2)";
+})
+-&gt;after(function(){
+    echo "(A1)";
+})
+-&gt;after(function(){
+    echo "(A2)";
+});</code></pre>
+<p>Gives this output :</p>
+<pre><code>(B2)(B1)[TEST](A1)(A2)</code></pre>
+<p>You can apply a middleware to multiple routes a single time using a RouteGroup :</p>
+<pre><code class="language-php">Route::group('/private',function(){
+
+    Route::on('/', ... );
+    Route::on('/dashboard', ... );
+    Route::on('/profile', ... );
+    Route::on('/settings', ... );
+
+})-&gt;before(function(){
+    if ( ! user_authorized() ) {
+        Response::error(403,"Forbidden");
+        return false;
+    }
+});</code></pre>
+<h3 id="dispatching-routes">Dispatching routes</h3>
+<hr />
+<p>Remember to invoke the <code>dispatch</code> method before script end for route execution.</p>
+<pre><code class="language-php">Route::on('/hello',function(){
+   echo 'Hello, Friend!';
+});
+
+// Run the route dispatcher.
+Route::dispatch();</code></pre>
+<h3 id="route-cant-find-a-match-http-404">Route can't find a match. (HTTP 404)</h3>
+<hr />
+<p>When no routes matches the current request, the <code>404</code> event is triggered.</p>
+<p>You can append a view to the <code>Response</code> to show a courtesy page.</p>
+<pre><code class="language-php">Event::on(404,function(){
+  Response::html( View::from('errors/404') );
+});</code></pre>
+<h3 id="render-shortcuts">Render shortcuts</h3>
+<hr />
+<p>Instead of the rendering callback, you can also pass a string or a view, for direct rendering.</p>
+<p><strong>Closure</strong></p>
+<pre><code class="language-php">Route::on('/',function(){
+  return View::from('index');
+});</code></pre>
+<pre><code>&lt;h1&gt;I'm the index!&lt;/h1&gt;</code></pre>
+<p><strong>A <code>View</code></strong></p>
+<pre><code class="language-php">Route::on('/', View::from('index') );</code></pre>
+<pre><code>&lt;h1&gt;I'm the index!&lt;/h1&gt;</code></pre>
+<p><strong>A string <em>(not a callable one)</em></strong></p>
+<pre><code class="language-php">Route::on('/', 'Not a callable string' );</code></pre>
+<pre><code>Not a callable string</code></pre>
+<p><strong>An object</strong></p>
+<pre><code class="language-php">Route::on('/',(object)[
+  'alpha' =&gt; 123,
+  'beta'  =&gt; [1,2,3]
+]);</code></pre>
+<pre><code>{"alpha":123,"beta":[1,2,3]}</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

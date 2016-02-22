@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Shell]] class can be used to execute OS commands.</p>
+<h3 id="executing-a-command">Executing a command</h3>
+<hr />
+<p>The Shell class permits the invocation of shell commands via dynamic static methods.</p>
+<p><strong>Examples :</strong></p>
+<p>Run the <code>cal</code> command :</p>
+<pre><code class="language-php">echo Shell::cal();</code></pre>
+<p>This outputs :</p>
+<pre><code class="language-bash">    Agosto 2014
+Do Lu Ma Me Gi Ve Sa
+                1  2
+ 3  4  5  6  7  8  9
+10 11 12 13 14 15 16
+17 18 19 20 21 22 23
+24 25 26 27 28 29 30
+31</code></pre>
+<h4 id="passing-a-string">Passing a string</h4>
+<p>You can send multiple arguments to the command by passing parameters to the method.</p>
+<pre><code class="language-php">echo Shell::ls('-la ./');
+
+// or
+
+echo Shell::ls('-la', './');</code></pre>
+<h4 id="passing-an-array">Passing an array</h4>
+<p>If an array is passed as an argument it will be interpreted as an options map :</p>
+<pre><code class="language-php">echo Shell::example_command([
+    'silent',
+    'username' =&gt; 'Gordon Freeman',
+    'debug' =&gt; false,
+    'profile' =&gt; true,
+],'other commands');</code></pre>
+<p>Compiles to : </p>
+<pre><code class="language-bash">/usr/bin/env example_command --silent --username='Gordon Freeman' --profile other commands</code></pre>
+<h4 id="passing-a-shell-object">Passing a Shell object</h4>
+<p>If a Shell object is passed as an argument it will be compiled ad a direct evaluation subcommand :</p>
+<pre><code class="language-php">Shell::pipe(
+    Shell::cal(),
+    Shell::grep(Shell::date('+%d'))
+);</code></pre>
+<p>Compiles to : </p>
+<pre><code class="language-bash">cal | /usr/bin/env grep $(/usr/bin/env date +%d)</code></pre>
+<h4 id="lazy-execution">Lazy Execution</h4>
+<p>Shell command are not invoked immediately, but only on result evaluation (lazy invocation). You can store the prepared command in a variable for multiple use.</p>
+<p>To invoke the command you must force the evaluation to string or call the <code>run</code> method;</p>
+<pre><code class="language-php">// Not executed.
+$command = Shell::cal();
+
+// Not executed.
+$command;
+
+// Not executed.
+!$command;
+
+// Executed.
+$command-&gt;run();
+
+// Executed.
+(string)$command;
+
+// Executed.
+$x = $command . '';</code></pre>
+<h3 id="get-the-compiled-shell-command">Get the compiled shell command</h3>
+<hr />
+<p>You can retrieve the compiled shell command via the <code>getShellCommand</code> method.</p>
+<pre><code class="language-php">echo Shell::sed('-e','"s/^ *//"','-e','"s/ *$//"')-&gt;getShellCommand();</code></pre>
+<p>Returns:</p>
+<pre><code>/usr/bin/env sed -e "s/^ *//" -e "s/ *$//"</code></pre>
+<h3 id="command-piping">Command piping</h3>
+<hr />
+<p>If you want to concatenate multiple commands in a pipeline you must use the <code>pipe</code> method.</p>
+<pre><code class="language-php">echo Shell::pipe(
+  Shell::cal(),
+  Shell::grep('-E','"\d{4}"'),
+  Shell::sed('-e','"s/^ *//"','-e','"s/ *$//"')
+);</code></pre>
+<p>The compiled command is :</p>
+<pre><code class="language-bash">cal | /usr/bin/env grep -E "\d{4}" | /usr/bin/env sed -e "s/^ *//" -e "s/ *$//"</code></pre>
+<p>The output :</p>
+<pre><code>August 2014</code></pre>
+<h3 id="command-sequencing">Command sequencing</h3>
+<hr />
+<p>Similar to command piping you can concatenate multiple shell commands via logical implication ( &amp;&amp; ) using the <code>sequence</code> method.</p>
+<pre><code class="language-php">echo Shell::sequence(
+  Shell::nginx('-t'),
+  Shell::nginx('-s reload')
+);</code></pre>
+<p>The compiled command is :</p>
+<pre><code class="language-bash">/usr/bin/env nginx -t &amp;&amp; /usr/bin/env nginx -s reload</code></pre>
+<h3 id="command-aliases">Command aliases</h3>
+<hr />
+<p>You can create an alias to a complex or dynamic shell command via the <code>alias</code> method.</p>
+<pre><code class="language-php">Shell::alias('trim',function(){
+    return Shell::sed('-e','"s/^ *//"','-e','"s/ *$//"');
+});</code></pre>
+<p>Now you can use the alias <code>trim</code> as if it was a real command, when invoked the the callback will be called and the resulting Shell object (or raw command if you return a string) will be used in place of the alias.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-php">echo Shell::pipe(
+  Shell::cal(),
+  Shell::grep('-E','"\d{4}"'),
+  Shell::trim()
+);</code></pre>
+<p>Compiles as : </p>
+<pre><code class="language-bash">cal | /usr/bin/env grep -E "\d{4}" | /usr/bin/env sed -e "s/^ *//" -e "s/ *$//"</code></pre>
+<p>Another example are some git aliases for an easy deploy system:</p>
+<pre><code class="language-php">Shell::alias('gitCommit',function($commit_message = 'Save'){
+    return Shell::sequence(
+        Shell::git('add -A'),
+        Shell::git('commit -am',Shell::escape($commit_message))
+    );
+});
+
+Shell::alias('gitCommitAndPush',function($commit_message = 'Save'){
+    return Shell::sequence(
+        Shell::gitCommit($commit_message),
+        Shell::git('pull'),
+        Shell::git('push')
+    );
+});</code></pre>
+<p>Now you can &quot;save&quot; your work with : <code>Shell::gitCommit()</code> or with a commit message <code>Shell::gitCommit("Latest fixes.")</code>;</p>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

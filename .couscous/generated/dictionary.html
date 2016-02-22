@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[Dictionary]] class defines a multi-level key value repository with dot notation keys accessors.</p>
+<h3 id="building-a-dictionary">Building a dictionary</h3>
+<hr />
+<p>Dictionary is a behaviour class, it must be extended by another class or the value repository will be shared.</p>
+<pre><code class="language-php">class Config extends Dictionary {}</code></pre>
+<h3 id="setting-a-value">Setting a value</h3>
+<hr />
+<p>You can set a value from a key path via the <code>get</code> method.</p>
+<p>A valid key path is a arbitrary deep sequence of <code>.</code> separated strings.</p>
+<p><strong>Examples</strong></p>
+<ul>
+<li><code>test</code></li>
+<li><code>alpha.beta</code></li>
+<li><code>pages.section.text_block.3</code></li>
+</ul>
+<pre><code class="language-php">Config::set('options.use_cache',false);
+
+Config::set('users.whitelist',[
+    'frank.ciccio',
+    'walter.submarine',
+    'pepen.spacca',
+]);</code></pre>
+<h3 id="getting-a-value">Getting a value</h3>
+<hr />
+<p>You can get a value from a key path via the <code>get</code> method.</p>
+<pre><code class="language-php">echo Config::get('users.whitelist.1'); // walter.submarine</code></pre>
+<p>You can optionally pass a default value to be returned when the requested key is not found. If a callable is passed the returned value will be used.</p>
+<pre><code class="language-php">print_r( Config::get('a.test',['b'=&gt;123]) ); // Array( [b] =&gt; 123 )
+echo Config::get('a.test.b'); // 123</code></pre>
+<h3 id="getting-all-values">Getting all values</h3>
+<hr />
+<p>You can get all key-values as an associative array via the <code>all</code> method.</p>
+<pre><code class="language-php">$all_data = Config::all();</code></pre>
+<p>Results :</p>
+<pre><code class="language-php">Array (
+    [users] =&gt; Array (
+        [whitelist] =&gt; Array(
+            [0] =&gt; frank.ciccio
+            [1] =&gt; walter.submarine
+            [2] =&gt; pepen.spacca
+        )
+    )
+)</code></pre>
+<h3 id="clearing-the-dictionary">Clearing the dictionary</h3>
+<hr />
+<p>You can clear all values from a dictionary via the <code>clear</code> method.</p>
+<pre><code class="language-php">Config::clear();</code></pre>
+<h3 id="merging-data">Merging data</h3>
+<hr />
+<p>The <code>merge</code> method extends the dictionary with values passed via an associative array. The second optional parameter will define the if merge data from right-to-left or backwise (default is false = left-to-right ).</p>
+<p><strong>Setting initial data</strong></p>
+<pre><code class="language-php">Config::clear();
+Config::merge([
+    'user' =&gt; [
+        'name' =&gt; 'Simon',
+        'role' =&gt; 'Villain',
+    ],
+]);</code></pre>
+<pre><code class="language-php">Array (
+    [user] =&gt; Array (
+            [name] =&gt; Simon
+            [role] =&gt; Villain
+        )
+)</code></pre>
+<p><strong>Standard merge (left-to-right)</strong></p>
+<pre><code class="language-php">Config::merge([
+    'user' =&gt; [
+        'name' =&gt; 'Frank',
+    ],
+    'happy' =&gt; true,
+]);</code></pre>
+<pre><code class="language-php">Array (
+    [user] =&gt; Array (
+            [name] =&gt; Frank
+            [role] =&gt; Villain
+        )
+    [happy] =&gt; 1
+)</code></pre>
+<p><strong>Back merge (right-to-left)</strong></p>
+<pre><code class="language-php">Config::merge([
+    'user' =&gt; [
+        'name' =&gt; 'Frank',
+    ],
+    'happy' =&gt; true,
+],true);</code></pre>
+<pre><code class="language-php">Array (
+    [user] =&gt; Array (
+            [name] =&gt; Simon
+            [role] =&gt; Villain
+        )
+    [happy] =&gt; 1
+)</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

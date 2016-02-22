@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>You can define a command line interface via &quot;command routes&quot;.</p>
+<p>Similar to the [[Route]] module, the [[CLI]] module is responsible for this feature.</p>
+<h3 id="create-a-simple-cli-app">Create a simple CLI app</h3>
+<hr />
+<p>Create a new file and give execution permissions:</p>
+<pre><code class="language-bash">$ touch myapp &amp;&amp; chmod +x myapp</code></pre>
+<p>Write this stub into <code>myapp</code> file :</p>
+<pre><code class="language-php">#!/usr/bin/env php
+&lt;?php
+// Load Core and vendors
+include 'vendor/autoload.php';
+
+// Define commands routes here...
+
+// Run the CLI dispatcher
+CLI::run();</code></pre>
+<h3 id="define-a-command-route">Define a command route</h3>
+<hr />
+<p>CLI routes are defined by whitespace separated fragments.</p>
+<pre><code class="language-php">CLI::on('hello',function(){
+  echo "Hello, friend.",PHP_EOL;
+});</code></pre>
+<pre><code class="language-bash">$ ./myapp hello
+Hello, friend.</code></pre>
+<p>Other &quot;static&quot; parameters, if passed are required for the command execution.</p>
+<pre><code class="language-php">CLI::on('hello friend',function(){
+  echo "Hello, friend.",PHP_EOL;
+});</code></pre>
+<pre><code class="language-bash">$ ./myapp hello
+Error: Command [hello] is incomplete.
+$ ./myapp hello friend
+Hello, friend.</code></pre>
+<p>You can extract parameter from the route by prefixing the fragment name by a semicolon &quot;:&quot;. Extracted fragments are required and will be passed to the route callback by left-to-right position.</p>
+<pre><code class="language-php">CLI::on('hello :name',function($name){
+  echo "Hello, $name.",PHP_EOL;
+});</code></pre>
+<pre><code class="language-bash">$ ./myapp hello
+Error: Command [hello] needs more parameters.
+$ ./myapp hello "Gordon Freeman"
+Hello, Gordon Freeman.</code></pre>
+<h3 id="read-options">Read options</h3>
+<hr />
+<p>Options are position free parameters, they can be passed everywhere in the command route and are optional.</p>
+<p>You can retrieve their value with the <code>CLI::input($name, $default = null)</code> method.</p>
+<pre><code class="language-php">CLI::on('process :filename',function($filename){
+  $optimize   = CLI::input('optimize',false);
+  $outputfile = CLI::input('output',$filename.'.out');
+
+  $data = file_get_contents($filename);
+  /* process $data */
+  if ($optimize) { /* optimize data */ };
+  file_put_contents($outputfile,$data);
+});</code></pre>
+<pre><code class="language-bash">./myapp process --optimize ./test.html --output=test_opt.html</code></pre>
+<p>If you don't pass an argument for an option <code>--optimize</code>, the <code>true</code> value will be used.</p>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>

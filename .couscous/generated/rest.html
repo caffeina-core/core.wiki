@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Core</title>
+
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body>
+
+        <header class="navbar navbar-default navbar-fixed-top">
+            <a class="navbar-brand" href="/">
+                Core
+            </a>
+        </header>
+
+        <main class="container">
+            <p>The [[REST]] module allow you to expose a resource via CRUD methods mapped to a RESTful API.</p>
+<h3 id="expose-a-resource">Expose a resource</h3>
+<hr />
+<p>You can expose a resource via the <code>expose</code> method.</p>
+<pre><code class="language-php">REST::expose('bucket',[
+  'create'  =&gt; function()   { echo "NEW bucket";          },
+  'read'    =&gt; function($id){ echo "SHOW bucket($id)";    },
+  'update'  =&gt; function($id){ echo "MODIFY bucket($id)";  },
+  'delete'  =&gt; function($id){ echo "DELETE bucket($id)";  },
+  'list'    =&gt; function()   { echo "LIST buckets";        },
+  'clear'   =&gt; function()   { echo "CLEAR all buckets";   },
+]);</code></pre>
+<p>Request:</p>
+<pre><code>HTTP/1.1 GET /bucket/123</code></pre>
+<p>Response:</p>
+<pre><code>SHOW bucket(123)</code></pre>
+<p>Example:</p>
+<pre><code class="language-php">REST::expose('post',[
+  'create'  =&gt; function()   { return SQL::insert('posts', Input::data()); },
+  'read'    =&gt; function($id){ return SQL::single('select * from posts where id=:id', ['id'=&gt;$id]); },
+  'update'  =&gt; function($id){ return SQL::update('posts', ['id'=&gt;$id] + Input::data()); },
+  'delete'  =&gt; function($id){ return SQL::delete('posts', $id); },
+  'list'    =&gt; function()   { return SQL::each('select * from posts'); },
+  'clear'   =&gt; function()   { return SQL::delete('posts'); },
+]);</code></pre>
+        </main>
+
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+        <script>
+            $(function() {
+                // Little tweak for <h1>
+                $("main > h1").wrap('<div class="page-header" />');
+            });
+        </script>
+
+    </body>
+</html>
