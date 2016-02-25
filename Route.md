@@ -44,13 +44,14 @@ Route::map('/entity(/:id)/?',[
 ])
 ```
 
+The `any` shorthand will trigger the route responding on URL `/hello` for any HTTP verb.
+
 ```php
 Route::any('/hello',function(){
    echo 'Hello, World!';
 });
 ```
 
-The `any` shorthand will trigger the route responding on URL `/hello` for any HTTP verb.  
 This is the same as doing :
 
 ```php
