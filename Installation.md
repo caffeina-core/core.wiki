@@ -3,7 +3,7 @@ Add package to your **composer.json**:
 ```json
 {
   "require": {
-    "caffeina-core/core": "dev-master"
+    "caffeina-core/core": "*"
   }
 }
 ```
