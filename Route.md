@@ -42,6 +42,7 @@ Route::map('/entity(/:id)/?',[
     	// DELETE: delete $id element
     },
 ])
+```
 
 ```php
 Route::any('/hello',function(){
