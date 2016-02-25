@@ -11,7 +11,7 @@ Route::on('/hello',function(){
 });
 ```
 
-This is the simplest form to define an `HTTP GET` route responding on URL `/hello`.
+This is the simplest form to define an `HTTP GET` route responding on URL `/hello`.  
 You can map the same route to multiple request methods using the fluent api interface.
 
 ```php
@@ -42,7 +42,24 @@ Route::map('/entity(/:id)/?',[
     	// DELETE: delete $id element
     },
 ])
+
+```php
+Route::any('/hello',function(){
+   echo 'Hello, World!';
+});
 ```
+
+The `any` shorthand will trigger the route responding on URL `/hello` for any HTTP verb.  
+This is the same as doing :
+
+```php
+Route::on('/hello')
+  ->via('*')
+  ->with(function(){
+     echo 'Hello, World!';
+  });
+```
+
 
 ### URL pattern matching and parameters extraction
 ---
