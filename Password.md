@@ -22,3 +22,20 @@ var_dump(
 ```
 bool(true)
 ```
+
+### Compare strings in a secure way
+---
+
+In order to prevent a [Timing Attack](https://en.wikipedia.org/wiki/Timing_attack), you can use the `compare` method for comparing string equality in a time-constant way.
+
+```php
+var_dump(
+  Password::compare('my_secret_password','this-is-a-test')
+);
+```
+```
+bool(false)
+```
+
+
+
