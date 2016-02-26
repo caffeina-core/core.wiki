@@ -10,13 +10,57 @@ Connection is lazy-loaded at the first database access.
 SQL::connect('mysql:host=localhost;dbname=test','root','password');
 ```
 
+> **Note:** `SQL::connect` comes already connected to an in-memory ephemeral database (SQLite3)
+
 The event `core.sql.connect` si fired upon database connection.
 
 ```php
-Event::on('core.sql.connect',function(){
-  SQL::exec('SET NAMES "UTF8"');
+Event::on('core.sql.connect',function($sql){
+  $sql->exec('SET NAMES "UTF8"');
 });
 ```
+
+You can register several data sources via the `register` method.
+
+```php
+SQL::register('production','mysql:host=database.mysite.com;dbname=production','www','******');
+$localDB = SQL::register('local','mysql:host=localhost;dbname=development','root','');
+```
+
+You can now use the returned resource for executing SQL methods or access the wanted datasource via the `using` accessor.
+
+```php
+$localDB->insert('users',[
+  'email' => 'test@other.com',
+  'password' => 'kek',
+]);
+
+echo SQL::using('local')->value("SELECT password FROM users WHERE email=?",['test@other.com']);
+```
+
+```
+kek
+```
+
+Normally the `SQL::*` methods are binded to the default connection that is registered on the `default` datasource.  
+If you want to change it you can with the `defaultTo` method :
+
+```php
+// Setting the default datasource, this is the same as we used `SQL::register('default',...`
+SQL::connect('mysql:host=database.mysite.com;dbname=production','www','******');
+
+// Setting the `local` datasource
+SQL::register('local','mysql:host=localhost;dbname=development','root','');
+
+// Now we are using the `default` datasource as the default one
+$users_a = SQL::each("SELECT * FROM users");
+
+SQL::defaultTo("local");
+
+// Now we are using the `local` datasource as the default one
+$users_a = SQL::each("SELECT * FROM users");
+```
+
 ### Execute a SQL statement
 ---
 
