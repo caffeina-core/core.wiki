@@ -6,7 +6,6 @@
 ## Table of Contents
 
 - [[Installation]] : Startup a project
-
 - [[Cache]] : Save time-consuming data
 - [[Check]] : Validate data
 - [[CLI]] : Route commands to functions
@@ -22,9 +21,10 @@
 - [[HTTP]] : HTTP client
 - [[Loader]] : Enable class autoloading
 - [[Message]] : Pass cross-request messages
-- [[Options]] : Loads and merge options from various formats
 - [[Model]] : ORM Models.
 - [[Module]] : Extends class with new methods
+- [[Negotiation]] : Content Negotiation arbiter
+- [[Options]] : Loads and merge options from various formats
 - [[Password]] : Create/Verify secure password hashes
 - [[Persistence]] : Provides to a class a way to persist data
 - [[Redirect]] : Redirect the request agent to other locations
@@ -32,6 +32,7 @@
 - [[Response]] : Wrap headers/body HTTP/CLI response
 - [[Route]] : Route URLs to functions
 - [[Session]] : Manage a session-persistent data stash
+- [[Service]] : Service locator and factory container
 - [[Shell]] : Run shell commands
 - [[Text]] : Tools for text processing
 - [[SQL]] : Access SQL Databases
