@@ -4,6 +4,9 @@ The [[Negotiation]] is a module for handling Content Negotiation.
 ### Get best match between need and offerings
 ---
 
+> **Note:** You can use `*` as wildcards for matching a family of choices.
+
+
 ```php
 $need  = 'image/*;q=0.9,*/*;q=0.2';
 $offer = 'text/html,svg/xml,image/svg+xml';
@@ -44,5 +47,3 @@ es
 ```
 
 `false` will be returned if no match can be found.
-
-You can use `*` as wildcards for matching a family of choices.
