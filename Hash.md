@@ -121,3 +121,31 @@ var_dump(
 bool(true)
 bool(false)
 ```
+
+### Generate an UUID
+---
+
+Generate an [RFC 4122](https://www.ietf.org/rfc/rfc4122.txt) compliant Universally Unique IDentifier  
+Interface : `uuid($version = 4, $namespace = '', $name = '')`  
+
+```php
+print_r([
+  Hash::uuid(),
+  Hash::uuid(),
+]);
+```
+
+```
+Array
+(
+    [0] => 33869452-f4c6-46da-a93a-e61f8579e9e7
+    [1] => 0759d22e-d44f-46ca-bfd5-2984c64a1efc
+)
+```
+| Version | Description | Usage |
+|---|---|---|
+| 3 | This generates a UUID from a MD5 hash of a namespace (another valid UUID) and name. Given the same namespace and name, the output is always the same. | Used for backwards compatibility |
+| 4 | UUIDs are pseudo-random.| Random ID |
+| 5 | This generates a UUID from an SHA-1 hash of a namespace (another valid UUID) and name. Given the same namespace and name, the output is always the same. | Preferred |
+
+
