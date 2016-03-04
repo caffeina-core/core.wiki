@@ -27,7 +27,7 @@ if (!Check::valid([
 You can define a validation method via the `Check::method($name, $definition)` method.
 
 ```php
-Check::method('required', [
+Check::method('limit_to', [
   'validate' => function($value,$max) {
      return strlen($value) <= $max;
   },
@@ -40,8 +40,8 @@ Check::method('required', [
 > - You can pass multiple methods in a single call via a `name => definition` associative array.
 
 ```php
-Filter::add('core.check.error.required',function($message){
-  return "Il campo è necessario!";
+Filter::add('core.check.error.limit_to',function($message){
+  return "Il campo può essere lungo al massimo {{arg_1}} caratteri!";
 });
 ```
 
@@ -49,9 +49,12 @@ Methods are initialized on-demand, so it's preferable to define them in the `cor
 
 ```php
 Event::on('core.check.init',function(){
-  Check::method('required', function($value){
-    return empty($value) ? 'This data is required.' : true;
-  });
+  Check::method('limit_to', [
+    'validate' => function($value,$max) {
+       return strlen($value) <= $max;
+    },
+    'message' => "Too many characters, max count is {{arg_1}}.",
+  ]);
 });
 ```
 
