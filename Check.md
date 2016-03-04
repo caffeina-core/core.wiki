@@ -78,6 +78,6 @@ Example:
 Check::valid([
   'username'    => 'required',
   'password'    => 'required',
-  'password_v'  => 'required | same_as:password',
+  'password_v'  => 'required | same_as:"password"',
 ], Request::data()) || echo "Errors: " . print_r(Check::errors(),true);
 ```
