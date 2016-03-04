@@ -24,15 +24,26 @@ if (!Check::valid([
 ### Define a validation method
 ---
 
-You can define a validation method via the `Check::method($name, callable $callback)` method.
+You can define a validation method via the `Check::method($name, $definition)` method.
 
 ```php
-Check::method('required', function($value){
-  return empty($value) ? 'This data is required.' : true;
-});
+Check::method('required', [
+  'validate' => function($value,$max) {
+     return strlen($value) <= $max;
+  },
+  'message' => "Too many characters, max count is {{arg_1}}.",
+]);
 ```
 
-> You can pass multiple methods in a single call via a `name => callback` associative array.
+> **Info**:
+> - A `core.check.error.<METHOD_NAME>` Filter is automatically created for the error message.
+> - You can pass multiple methods in a single call via a `name => definition` associative array.
+
+```php
+Filter::add('core.check.error.required',function($message){
+  return "Il campo è necessario!";
+});
+```
 
 Methods are initialized on-demand, so it's preferable to define them in the `core.check.init` event.
 
