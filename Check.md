@@ -35,9 +35,7 @@ Check::method('limit_to', [
 ]);
 ```
 
-> **Info**:
-> - A `core.check.error.<METHOD_NAME>` Filter is automatically created for the error message.
-> - You can pass multiple methods in a single call via a `name => definition` associative array.
+A `core.check.error.<METHOD_NAME>` Filter is automatically created for the error message.
 
 ```php
 Filter::add('core.check.error.limit_to',function($message){
@@ -45,6 +43,24 @@ Filter::add('core.check.error.limit_to',function($message){
 });
 ```
 
+You can pass multiple methods in a single call via a `name => definition` associative array.
+
+```php
+Check::method([
+  'max' => [
+    'validate' => function($value, $limit) {
+       return $value <= $limit;
+    },
+    'message' => "Must be less than {{arg_1}}.",
+  ],
+  'min' => [
+    'validate' => function($value, $limit) {
+       return $value >= $limit;
+    },
+    'message' => "Must be greater than {{arg_1}}.",
+  ]
+]);
+```
 Methods are initialized on-demand, so it's preferable to define them in the `core.check.init` event.
 
 ```php
