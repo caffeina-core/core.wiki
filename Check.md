@@ -95,7 +95,9 @@ Check::method('in_range', function($value,$min,$max){
 `max` | `limit` | The value must be less than `limit`
 `min` | `limit` | The value must be greater than `limit`
 `words` | `limit` | There must be less or equal than `limit` words.
-`length` | `limit` | There must be less or equal than `limit` characters.
+`length` | `limit` | There must be equal than `limit` characters.
+`min_length` | `limit` | There must be greater or equal than `limit` characters.
+`max_length` | `limit` | There must be less or equal than `limit` characters.
 `range` | `min` , `max` | The value is must be between or equal to [ `min` , `max` ] range
 `true` | | The value must be true (check PHP manual for trueness evaluation)
 `false` | | The value must be false (check PHP manual for trueness evaluation)
