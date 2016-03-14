@@ -48,7 +48,7 @@ Modules
 <h4>[[File]]</h4>
 <blockquote>Utility for accessing stored data on virtual filesystems</blockquote>
 
-<h4>[[Filters]]</h4>
+<h4>[[Filter]]</h4>
 <blockquote>Overrides values</blockquote>
 
 <h4>[[Hash]]</h4>
