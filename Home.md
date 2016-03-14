@@ -96,7 +96,7 @@ Modules
 <blockquote>Route URLs to functions</blockquote>
 
 <h4>[[Session]]</h4>
-<blockquote>> Manage a session-persistent data stash</blockquote>
+<blockquote>Manage a session-persistent data stash</blockquote>
 
 <h4>[[Service]]</h4>
 <blockquote>Service locator and factory container</blockquote>
