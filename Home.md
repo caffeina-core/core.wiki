@@ -1,7 +1,6 @@
-<img src="https://github.com/caffeina-core/core/blob/master/core-logo.png?raw=true" height="200">
+<img src="https://github.com/caffeina-core/core/blob/master/docs/assets/core-logo.png?raw=true" height="200">
 
 # Documentation
-
 
 ## Table of Contents
 
