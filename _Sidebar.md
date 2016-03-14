@@ -2,108 +2,108 @@
 
 #### Table of Contents
 
-#### [[Installation]]  
-*Startup a project*  
+- **[[Installation]]**  
+  - Startup a project
   
-#### [[Cache]]  
-*Save time-consuming data*  
+- **[[Cache]]**  
+  - Save time-consuming data
   
-#### [[Check]]  
-*Validate data*  
+- **[[Check]]**  
+  - Validate data
   
-#### [[CLI]]  
-*Route commands to functions*  
+- **[[CLI]]**  
+  - Route commands to functions
   
-#### [[CSV]]  
-*Comma Separated Values tools*  
+- **[[CSV]]**  
+  - Comma Separated Values tools
   
-#### [[Defer]]  
-*Execute code after closing the client connection*  
+- **[[Defer]]**  
+  - Execute code after closing the client connection
   
-#### [[Dictionary]]  
-*Key-Value repository*  
+- **[[Dictionary]]**  
+  - Key-Value repository
   
-#### [[Email]]  
-*Send messages via Email services*  
+- **[[Email]]**  
+  - Send messages via Email services
   
-#### [[Errors]]  
-*Handle errors*  
+- **[[Errors]]**  
+  - Handle errors
   
-#### [[Event]]  
-*Execute code on events*  
+- **[[Event]]**  
+  - Execute code on events
   
-#### [[File]]  
-*Utility for accessing stored data on virtual filesystems*  
+- **[[File]]**  
+  - Utility for accessing stored data on virtual filesystems
   
-#### [[Filters]]  
-*Overrides values*  
+- **[[Filters]]**  
+  - Overrides values
   
-#### [[Hash]]  
-*Hashes object, arrays, strings*  
+- **[[Hash]]**  
+  - Hashes object, arrays, strings
   
-#### [[HTTP]]  
-*HTTP client*  
+- **[[HTTP]]**  
+  - HTTP client
   
-#### [[Loader]]  
-*Enable class autoloading*  
+- **[[Loader]]**  
+  - Enable class autoloading
   
-#### [[Message]]  
-*Pass cross-request messages*  
+- **[[Message]]**  
+  - Pass cross-request messages
   
-#### [[Model]]  
-*ORM Models.*  
+- **[[Model]]**  
+  - ORM Models.
   
-#### [[Module]]  
-*Extends class with new methods*  
+- **[[Module]]**  
+  - Extends class with new methods
   
-#### [[Negotiation]]  
-*Content Negotiation arbiter*  
+- **[[Negotiation]]**  
+  - Content Negotiation arbiter
   
-#### [[Options]]  
-*Loads and merge options from various formats*  
+- **[[Options]]**  
+  - Loads and merge options from various formats
   
-#### [[Password]]  
-*Create/Verify secure password hashes*  
+- **[[Password]]**  
+  - Create/Verify secure password hashes
   
-#### [[Persistence]]  
-*Provides to a class a way to persist data*  
+- **[[Persistence]]**  
+  - Provides to a class a way to persist data
   
-#### [[Redirect]]  
-*Redirect the request agent to other locations*  
+- **[[Redirect]]**  
+  - Redirect the request agent to other locations
   
-#### [[Request]]  
-*Retrieve input data*  
+- **[[Request]]**  
+  - Retrieve input data
   
-#### [[Response]]  
-*Wrap headers/body HTTP/CLI response*  
+- **[[Response]]**  
+  - Wrap headers/body HTTP/CLI response
   
-#### [[Route]]  
-*Route URLs to functions*  
+- **[[Route]]**  
+  - Route URLs to functions
   
-#### [[Session]]  
-*Manage a session-persistent data stash*  
+- **[[Session]]**  
+  - Manage a session-persistent data stash
   
-#### [[Service]]  
-*Service locator and factory container*  
+- **[[Service]]**  
+  - Service locator and factory container
   
-#### [[Shell]]  
-*Run shell commands*  
+- **[[Shell]]**  
+  - Run shell commands
   
-#### [[Text]]  
-*Tools for text processing*  
+- **[[Text]]**  
+  - Tools for text processing
   
-#### [[SQL]]  
-*Access SQL Databases*  
+- **[[SQL]]**  
+  - Access SQL Databases
   
-#### [[Token]]  
-*Encode signed data in JWT tokens*  
+- **[[Token]]**  
+  - Encode signed data in JWT tokens
   
-#### [[URL]]  
-*Helper object for handling URLs*  
+- **[[URL]]**  
+  - Helper object for handling URLs
   
-#### [[View]]  
-*HTML Templates*  
+- **[[View]]**  
+  - HTML Templates
   
-#### [[Work]]  
-*Execute multiple jobs via cooperative multitasking*  
+- **[[Work]]**  
+  - Execute multiple jobs via cooperative multitasking
   
