@@ -4,7 +4,7 @@
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Dictionary]]**  
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Errors]]**  
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Event]]**  
-  > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Filters]]**  
+  > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Filter]]**  
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Service]]**  
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Module]]**  
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Loader]]**  
