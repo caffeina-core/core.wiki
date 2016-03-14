@@ -1,108 +1,134 @@
-<img src="https://github.com/caffeina-core/core/blob/master/docs/assets/core-logo-only.png?raw=true" height="200" style="margin:0 auto">
+<img src="https://github.com/caffeina-core/core/blob/master/docs/assets/core-logo.png?raw=true" height="200" style="margin:0 auto">
 
-# Core
+<table>
 
-#### [[Installation]]
-> Startup a project
+<tr><td valign="top" colspan="2">
+Documentation
+</td></tr>
 
-#### [[Cache]]
-> Save time-consuming data
 
-#### [[Check]]
-> Validate data
+<tr><td valign="top" colspan="2">
+<h4>[[Installation]]</h4>
+<blockquote>Startup a project</blockquote>
+</td></tr>
 
-#### [[CLI]]
-> Route commands to functions
+<tr><td valign="top" colspan="2">
+Modules
+</td></tr>
 
-#### [[CSV]]
-> Comma Separated Values tools
+<tr><td valign="top">
 
-#### [[Defer]]
-> Execute code after closing the client connection
+<h4>[[Cache]]</h4>
+<blockquote>Save time-consuming data</blockquote>
 
-#### [[Dictionary]]
-> Key-Value repository
+<h4>[[Check]]</h4>
+<blockquote>Validate data</blockquote>
 
-#### [[Email]]
-> Send messages via Email services
+<h4>[[CLI]]</h4>
+<blockquote>Route commands to functions</blockquote>
 
-#### [[Errors]]
-> Handle errors
+<h4>[[CSV]]</h4>
+<blockquote>Comma Separated Values tools</blockquote>
 
-#### [[Event]]
-> Execute code on events
+<h4>[[Defer]]</h4>
+<blockquote>Execute code after closing the client connection</blockquote>
 
-#### [[File]]
-> Utility for accessing stored data on virtual filesystems
+<h4>[[Dictionary]]</h4>
+<blockquote>Key-Value repository</blockquote>
 
-#### [[Filters]]
-> Overrides values
+<h4>[[Email]]</h4>
+<blockquote>Send messages via Email services</blockquote>
 
-#### [[Hash]]
-> Hashes object, arrays, strings
+<h4>[[Errors]]</h4>
+<blockquote>Handle errors</blockquote>
 
-#### [[HTTP]]
-> HTTP client
+<h4>[[Event]]</h4>
+<blockquote>Execute code on events</blockquote>
 
-#### [[Loader]]
-> Enable class autoloading
+<h4>[[File]]</h4>
+<blockquote>Utility for accessing stored data on virtual filesystems</blockquote>
 
-#### [[Message]]
-> Pass cross-request messages
+<h4>[[Filters]]</h4>
+<blockquote>Overrides values</blockquote>
 
-#### [[Model]]
-> ORM Models.
+<h4>[[Hash]]</h4>
+<blockquote>Hashes object, arrays, strings</blockquote>
 
-#### [[Module]]
-> Extends class with new methods
+<h4>[[HTTP]]</h4>
+<blockquote>HTTP client</blockquote>
 
-#### [[Negotiation]]
-> Content Negotiation arbiter
+<h4>[[Loader]]</h4>
+<blockquote>Enable class autoloading</blockquote>
 
-#### [[Options]]
-> Loads and merge options from various formats
+<h4>[[Message]]</h4>
+<blockquote>Pass cross-request messages</blockquote>
 
-#### [[Password]]
-> Create/Verify secure password hashes
+<h4>[[Model]]</h4>
+<blockquote>ORM Models.</blockquote>
 
-#### [[Persistence]]
-> Provides to a class a way to persist data
+<h4>[[Module]]</h4>
+<blockquote>Extends class with new methods</blockquote>
 
-#### [[Redirect]]
-> Redirect the request agent to other locations
+</td><td valign="top"><!-- DIVIDER -->
 
-#### [[Request]]
-> Retrieve input data
+<h4>[[Negotiation]]</h4>
+<blockquote>Content Negotiation arbiter</blockquote>
 
-#### [[Response]]
-> Wrap headers/body HTTP/CLI response
+<h4>[[Options]]</h4>
+<blockquote>Loads and merge options from various formats</blockquote>
 
-#### [[Route]]
-> Route URLs to functions
+<h4>[[Password]]</h4>
+<blockquote>Create/Verify secure password hashes</blockquote>
 
-#### [[Session]]
-> Manage a session-persistent data stash
+<h4>[[Persistence]]</h4>
+<blockquote>Provides to a class a way to persist data</blockquote>
 
-#### [[Service]]
-> Service locator and factory container
+<h4>[[Redirect]]</h4>
+<blockquote>Redirect the request agent to other locations</blockquote>
 
-#### [[Shell]]
-> Run shell commands
+<h4>[[Request]]</h4>
+<blockquote>Retrieve input data</blockquote>
 
-#### [[Text]]
-> Tools for text processing
+<h4>[[Response]]</h4>
+<blockquote>Wrap headers/body HTTP/CLI response</blockquote>
 
-#### [[SQL]]
-> Access SQL Databases
+<h4>[[Route]]</h4>
+<blockquote>Route URLs to functions</blockquote>
 
-#### [[Token]]
-> Encode signed data in JWT tokens
+<h4>[[Session]]</h4>
+<blockquote>> Manage a session-persistent data stash</blockquote>
 
-#### [[URL]]
-> Helper object for handling URLs
+<h4>[[Service]]</h4>
+<blockquote>Service locator and factory container</blockquote>
 
-#### [[View]]
-> HTML Templates
+<h4>[[Shell]]</h4>
+<blockquote>Run shell commands</blockquote>
 
-#### [[Work]]
-> Execute multiple jobs via cooperative multitasking
+<h4>[[Text]]</h4>
+<blockquote>Tools for text processing</blockquote>
+
+<h4>[[SQL]]</h4>
+<blockquote>Access SQL Databases</blockquote>
+
+<h4>[[Token]]</h4>
+<blockquote>Encode signed data in JWT tokens</blockquote>
+
+<h4>[[URL]]</h4>
+<blockquote>Helper object for handling URLs</blockquote>
+
+<h4>[[View]]</h4>
+<blockquote>HTML Templates</blockquote>
+
+<h4>[[Work]]</h4>
+<blockquote>Execute multiple jobs via cooperative multitasking</blockquote>
+
+</td></tr>
+
+
+<tr><td valign="top" colspan="2">
+Examples
+</td></tr>
+<tr><td valign="top" colspan="2">
+</td></tr>
+
+</table>
