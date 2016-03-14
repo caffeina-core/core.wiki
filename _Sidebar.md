@@ -1,9 +1,5 @@
 <img src="https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/core-logo.png" width="120">
 
-#### Table of Contents
-
-#### [[Home]]  
-
 #### [[Installation]]  
 > *Startup a project*  
   
