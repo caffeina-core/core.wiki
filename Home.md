@@ -37,5 +37,6 @@
 - [[Text]] : Tools for text processing
 - [[SQL]] : Access SQL Databases
 - [[Token]] : Encode signed data in JWT tokens
+- [[URL]] : Helper object for handling URLs
 - [[View]] : HTML Templates
 - [[Work]] : Execute multiple jobs via cooperative multitasking
