@@ -54,4 +54,4 @@
 
 #### **Multi-Threading**
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Work]]**  
-  > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Defer]]**  
+  > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Deferred]]**  
