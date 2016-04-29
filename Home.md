@@ -30,8 +30,8 @@ Modules
 <h4>[[CSV]]</h4>
 <blockquote>Comma Separated Values tools</blockquote>
 
-<h4>[[Defer]]</h4>
-<blockquote>Execute code after closing the client connection</blockquote>
+<h4>[[Deferred]]</h4>
+<blockquote>Ensure deferred execution of code</blockquote>
 
 <h4>[[Dictionary]]</h4>
 <blockquote>Key-Value repository</blockquote>
