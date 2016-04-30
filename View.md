@@ -1,6 +1,6 @@
 The [[View]] module handles the rendering of templates via various engines.
 
-Core ships a vanilla PHP template engine ([[View\PHP]]), you can find other bridges in the [caffeina-core](https://github.com/caffeina-core) repository
+Core ships a vanilla PHP template engine (View\PHP), you can find other bridges in the [caffeina-core](https://github.com/caffeina-core) repository
 
 ### Init view engine
 ---
