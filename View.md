@@ -1,6 +1,6 @@
 The [[View]] module handles the rendering of templates via various engines.
 
-Core ships a vanilla PHP template engine ([[PHPView]]), you can find other bridges in the [caffeina-core](https://github.com/caffeina-core) repository
+Core ships a vanilla PHP template engine ([[View\PHP]]), you can find other bridges in the [caffeina-core](https://github.com/caffeina-core) repository
 
 ### Init view engine
 ---
@@ -8,7 +8,7 @@ Core ships a vanilla PHP template engine ([[PHPView]]), you can find other bridg
 You can select a view engine with the `View::using($engine_instance)` method.
 
 ```php
-View::using(new PHPView(__DIR__.'/templates'));
+View::using(new View\PHP(__DIR__.'/templates'));
 ```
 
 ### Create a view
