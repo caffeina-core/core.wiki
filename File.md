@@ -27,8 +27,8 @@ File::mount('tmp','native', [
 ]);
 
 // Mount ./app/uploads directory to 'uploads' handle
-File::mount('uploads','native', [
-    'root' => __DIR__.'/app/uploads',
+File::mount('assets','native', [
+    'root' => __DIR__.'/app/assets',
 ]);
 ```
 
