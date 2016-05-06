@@ -149,3 +149,35 @@ Array (
     [happy] => 1
 )
 ```
+
+
+### Getting multiple values
+---
+
+You can retrieve multiple values, minimizing function calls by passing an associative array of type :
+
+```
+DESTINATION_KEY => DICTIONARY_PATH
+```
+
+**Example** :
+
+```
+MyService::init([
+    'username'   =>  Config::get('aws.username'),
+    'password'   =>  Config::get('aws.password'),
+    'from'       =>  Config::get('user.email'),
+    'verbose'    =>  Config::get('app.global.debug'),
+]);
+```
+
+Can be written with a single call to `get` as :
+
+```
+MyService::init( Config::get([
+    'username'   =>  'aws.username',
+    'password'   =>  'aws.password',
+    'from'       =>  'user.email',
+    'verbose'    =>  'app.global.debug',
+]));
+```
