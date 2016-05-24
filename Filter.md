@@ -14,6 +14,61 @@ Filter::add('title',function($title){
 
 Multiple calls to the same group attach multiple filter functions.
 
+```php
+// Concatenate effects :
+Filter::add('title',function($title){
+   return strtoupper($title);
+});
+
+Filter::add('title',function($title){
+   return $title . '!';
+});
+```
+
+You can assign a single callback to multiple filters defining them with an array of keys :
+
+```php
+Filter::add(['href','src'], function($link){
+   return BASE_URL . $link;
+});
+```
+
+This is the same as :
+
+```php
+Filter::add('href', function($link){
+   return BASE_URL . $link;
+});
+
+Filter::add('src', function($link){
+   return BASE_URL . $link;
+});
+```
+
+You can also pass an array map filter => callback :
+
+```php
+Filter::add([
+   'src' => function($src){
+     return BASE_URL . $src;
+    },
+   'href' => function($href){
+     return HTTPS . $href;
+    },
+]);
+```
+
+This is the same as :
+
+```php
+Filter::add('href', function($href){
+   return HTTPS . $href;
+});
+
+Filter::add('src', function($src){
+   return BASE_URL . $src;
+});
+```
 
 ### Removing a filter
 ---
