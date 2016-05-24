@@ -100,10 +100,16 @@ SQL::single('SELECT username, points FROM `rankings` LIMIT 1',function($rank){
 ### Retrieve an entire column
 ---
 
-The `value` method executes the query, with the optional parameters and returns the first column of the first row of the results.
+`SQL::column($query, $params=[], $column_idx=0)`
+
+The `column` method executes the query, with the optional parameters and a third parameter which is the numeric 0-based index of the column or its label and returns a filtered array of values.
 
 ```php
-$emails = SQL::column('SELECT `email` FROM `users`');
+$emails = SQL::column('SELECT name, email FROM `users`', [], 1);
+
+// or
+
+$emails = SQL::column('SELECT name, email FROM `users`', [], 'email');
 ```
 
 ```
