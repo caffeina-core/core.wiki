@@ -33,17 +33,17 @@ Filter::add(['href','src'], function($link){
 });
 ```
 
-This is the same as :
-
-```php
-Filter::add('href', function($link){
-   return BASE_URL . $link;
-});
-
-Filter::add('src', function($link){
-   return BASE_URL . $link;
-});
-```
+>This is the same as :
+>
+>```php
+>Filter::add('href', function($link){
+>   return BASE_URL . $link;
+>});
+>
+>Filter::add('src', function($link){
+>   return BASE_URL . $link;
+>});
+>```
 
 You can also pass an array map filter => callback :
 
@@ -58,17 +58,17 @@ Filter::add([
 ]);
 ```
 
-This is the same as :
-
-```php
-Filter::add('href', function($href){
-   return HTTPS . $href;
-});
-
-Filter::add('src', function($src){
-   return BASE_URL . $src;
-});
-```
+>This is the same as :
+>
+>```php
+>Filter::add('href', function($href){
+>   return HTTPS . $href;
+>});
+>
+>Filter::add('src', function($src){
+>   return BASE_URL . $src;
+>});
+>```
 
 ### Removing a filter
 ---
