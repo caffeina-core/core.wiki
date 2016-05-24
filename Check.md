@@ -102,6 +102,7 @@ Check::method('in_range', function($value,$min,$max){
 `true` | | The value must be true (check PHP manual for trueness evaluation)
 `false` | | The value must be false (check PHP manual for trueness evaluation)
 `same_as` | `field_name` | The value must be the same as the `field_name` value
+`in_array` | `[value, value, value ....]` | The value must be one of the defined in passed array (use JSON syntax)
 
 
 Example:
@@ -111,5 +112,6 @@ Check::valid([
   'username'    => 'required',
   'password'    => 'required',
   'password_v'  => 'required | same_as:"password"',
+  'level'       => 'required | in_array:["GUEST","USER","ADMIN"]',
 ], Request::data()) || echo "Errors: " . print_r(Check::errors(),true);
 ```
