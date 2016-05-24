@@ -96,6 +96,21 @@ SQL::single('SELECT username, points FROM `rankings` LIMIT 1',function($rank){
   echo 'The Winner is : ',$rank->username,' with ',$rank->points,' points!';
 });
 ```
+
+### Retrieve an entire column
+---
+
+The `value` method executes the query, with the optional parameters and returns the first column of the first row of the results.
+
+```php
+$emails = SQL::column('SELECT `email` FROM `users`');
+```
+
+```
+alpha@beta.com
+frank@castle.com
+```
+
 ### Retrieve rows
 ---
 
