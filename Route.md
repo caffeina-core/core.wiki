@@ -128,9 +128,11 @@ Route::on('/element(/:id)/?',function($id=null){
 You can encapsulate routes based on a prefix pattern.
 If the current request doesn't match the group URL pattern, relative routes definition are **not** registered.
 
+> Note: This behaviour is controlled by the `core.route.pruning` flag.
+
 This feature can be used for response-time optimization and for mounting route trees to a dynamic URL prefix.
 
-You can define *nested route groups*.
+You can define multiple *nested route groups*.
 
 **Examples:**
 
@@ -167,6 +169,26 @@ Route::group('/admin',function(){
 
 });
 ```
+
+**Route groups with dynamic parameters**
+
+RouteGroups can have dynamic parameters that will be extracted like normal Routes.
+
+```
+Route::group("/book/:id", function($id){
+  $book = new Book($id);
+ 
+  Route::on("/", function() use ($book){
+    return $book;
+  });
+
+  Route::on("/:field", function($field) use ($book){
+    return $book->$field;
+  });
+
+});
+```
+
 
 ### Route middlewares
 ---
