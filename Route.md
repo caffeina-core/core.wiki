@@ -174,7 +174,7 @@ Route::group('/admin',function(){
 
 RouteGroups can have dynamic parameters that will be extracted like normal Routes.
 
-```
+```php
 Route::group("/book/:id", function($id){
   $book = new Book($id);
  
