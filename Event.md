@@ -76,5 +76,26 @@ Event::on('eat',function($who,$what,$where){
 Event::trigger('eat','Simon','Burrito','Kitchen');
 
 // Result : Simon ate a Burrito, in the Kitchen
+```
 
+### Using the Events trait
+---
+
+You can augment any existing class adding the Events trait to them.
+The Events trait has the same identically signature of the standard Event module (in fact the Event Module is a simple wrapper of the Events trait).
+
+```php
+class Gamer {
+  use Events.
+}
+
+Gamer::on("levelup",function(){
+  echo "Yay!";
+});
+
+Gamer::on("new_level",function(){
+  Gamer::trigger("levelup");
+});
+
+Gamer::trigger("new_level");
 ```
