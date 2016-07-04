@@ -95,6 +95,14 @@ The `single` method executes the query, with the optional parameters and runs th
 SQL::single('SELECT username, points FROM `rankings` LIMIT 1',function($rank){
   echo 'The Winner is : ',$rank->username,' with ',$rank->points,' points!';
 });
+
+$rank = SQL::single('SELECT username, points FROM `rankings` LIMIT 1',function($rank){
+  $rank->username = strtoupper($rank->username);
+  return $rank;
+});
+```
+```
+
 ```
 
 ### Retrieve an entire column
@@ -126,6 +134,18 @@ The `each` method executes the query, with the optional parameters and runs the 
 SQL::each('SELECT * FROM `users`',function($user){
   echo '<li><a href="mailto:', $user->email ,'">', $user->name ,'</a></li>';
 });
+```
+
+### Reduce rows
+---
+
+The `reduce` method works like array_reduce function with the query performed.
+
+```php
+$users = SQL::reduce('SELECT id,group FROM `users`',function($user, $carry){
+  $carry[$user->group][] = $user->id;
+  return $carry;
+}, []);
 ```
 
 ### Retrieve all results
