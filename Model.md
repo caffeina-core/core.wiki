@@ -41,9 +41,18 @@ $users = User::where("email LIKE '%@gmail.com'");
 ### Create new record
 ---
 
+A new model can be created via the *ModelName*::`create` factory method.
+
 ```php
-User::create([
+$mario = User::create([
   "name"  => "Mario",
   "email" => "mario.rossi@gmail.com"
 ]);
+```
+
+The resulting object implements an ActiveRecord pattern for accessing/modifying the model properties.
+
+```
+$mario->name = "Mario De Mario";
+$mario->save();
 ```
