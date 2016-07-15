@@ -5,9 +5,13 @@ The [[Model]] class allow you to map database table to an object entity.
 
 ```php
 class User extends Model {
-  // Enable persistence defining the target database table and primary key, 'id' is the default.
+  // Define the target database table and primary key,
+  // 'id' is the default.
   const _PRIMARY_KEY_ = "users.id"
-  public $id, $email, $name;
+
+  public $id,
+         $email,
+         $name;
 }
 ```
 
