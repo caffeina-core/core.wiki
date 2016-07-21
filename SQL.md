@@ -142,9 +142,9 @@ SQL::each('SELECT * FROM `users`',function($user){
 The `reduce` method works like array_reduce function with the query performed.
 
 ```php
-$users = SQL::reduce('SELECT id,group FROM `users`',function($user, $carry){
-  $carry[$user->group][] = $user->id;
-  return $carry;
+$users = SQL::reduce('SELECT id,group FROM `users`',function($user, $results){
+  $results[$user->group][] = $user->id;
+  return $results;
 }, []);
 ```
 
