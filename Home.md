@@ -129,6 +129,6 @@ Modules
 Examples
 </td></tr>
 <tr><td valign="top" colspan="2">
+[[Route Cache Extension]]
 </td></tr>
-
 </table>
