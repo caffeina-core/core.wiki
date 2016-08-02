@@ -1,3 +1,5 @@
+# Example : The Route::cache extension
+
 The `Module` trait handly permits the injection of methods in the class scope via the `extend` call, with this we can add new features to an existing Module class.
 
 For instance, if we want to add an automatic caching of route response we can do easily as follow :
