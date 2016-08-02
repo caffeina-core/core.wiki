@@ -42,6 +42,9 @@ Modules
 <h4>[[Errors]]</h4>
 <blockquote>Handle errors</blockquote>
 
+<h4>[[Enum]]</h4>
+<blockquote>Create immutable enumerations</blockquote>
+
 <h4>[[Event]]</h4>
 <blockquote>Execute code on events</blockquote>
 
