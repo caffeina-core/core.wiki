@@ -9,6 +9,8 @@
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Module]]**  
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Loader]]**  
 
+#### **Language**
+  > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Enum]]**  
 
 #### **Web**
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Check]]**  
@@ -30,11 +32,9 @@
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Text]]**  
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Shell]]**  
 
-
 #### **HTTP**
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Negotiation]]**  
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[HTTP]]**  
-
 
 #### **Storage**
   > **![](https://raw.githubusercontent.com/caffeina-core/core/master/docs/assets/small_module.png)  [[Cache]]**  
