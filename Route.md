@@ -128,7 +128,7 @@ Route::on('/element(/:id)/?',function($id=null){
 You can encapsulate routes based on a prefix pattern.
 If the current request doesn't match the group URL pattern, relative routes definition are **not** registered.
 
-> Note: This behaviour is controlled by the `core.route.pruning` flag.
+> **Note:** This behaviour is controlled by the `core.route.pruning` flag.
 
 This feature can be used for response-time optimization and for mounting route trees to a dynamic URL prefix.
 
@@ -331,3 +331,38 @@ Route::on('/',(object)[
 ```
 {"alpha":123,"beta":[1,2,3]}
 ```
+
+### URL tagging and Reverse Routing
+---
+
+You can add a name tag to a route via the `tag` method :
+
+```php
+Route::on('/user/:id', function ($id) {
+  return "USER[$id]";
+})->tag('user');
+```
+
+Now, you can obtain the URL for the named route via the `Route::URL` helper :
+
+```php
+echo Route::URL('user');
+``` 
+
+```
+/user
+```
+
+You can also pass an array to map and assign the dynamic values of the route.
+
+```php
+echo Route::URL('user',[
+  'id' => 123,
+]);
+```
+
+```
+/user/123
+```
+
+> **Note:** The returned value of the `Route::URL` method is an [[URL]] object.
