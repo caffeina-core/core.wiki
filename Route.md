@@ -255,6 +255,23 @@ Route::on('/hello',function(){
 Route::dispatch();
 ```
 
+You can override the request URI and method passing them as parameters to the dispatch method :
+
+```php
+Route::dispatch($URL=null, $method=null, $return_route=false)
+```
+
+Example :
+
+```php
+Route::dispatch('/my/forced/uri','OPTIONS');
+```
+
+The matched (if any) route can be returned without being automatically executed passing true to the `return_route` parameter :
+
+```php
+$matched_route = Route::dispatch(null,null,true);
+```
 
 ### Route can't find a match. (HTTP 404)
 ---
