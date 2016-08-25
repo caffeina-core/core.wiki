@@ -343,7 +343,19 @@ Route::on('/user/:id', function ($id) {
 })->tag('user');
 ```
 
-Now, you can obtain the URL for the named route via the `Route::URL` helper :
+A named route is retrieved via the `Route::as($name)` method :
+
+```php
+$user_route = Route::as('user');
+```
+
+To get the URL for a route use the `getURL($params = [])` method :
+
+```php
+echo $user_route->getURL();
+```
+
+As a shorthand, you can obtain the URL for the named route via the `Route::URL($name, $params = [])` helper :
 
 ```php
 echo Route::URL('user');
