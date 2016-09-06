@@ -378,3 +378,32 @@ echo Route::URL('user',[
 ```
 
 > **Note:** The returned value of the `Route::URL` method is an [[URL]] object.
+
+
+
+### Events and Filters
+---
+
+Route has the Events trait behaviour, the only difference is that the `Events::on` method is renamed to `onEvent` to avoid collisions with the `Route::on` handler.
+
+```php
+Route::onEvent('start',function($route, $args, $method){
+   echo "Called route.\n";
+});
+```
+
+#### Available Events
+
+| Name | Parameters | Description |
+|:----:|------------|-------------|
+| `start`  | `route`,`args`,`method` | A route run method has been called. |
+| `before` | `route`,`middleware` | A route pre middleware is called. |
+| `after`  | `route`,`middleware` | A route post middleware is called. |
+| `end`    | `route`,`args`,`method` | A route run method has ended. |
+| `404`    |  | No routes can be dispatched. |
+
+#### Available Filters
+
+| Name | Parameters | Description |
+|:----:|------------|-------------|
+| `core.route.response`  | `response_body` | Filter the route response body output. |
