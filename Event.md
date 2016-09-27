@@ -85,17 +85,23 @@ You can augment any existing class adding the Events trait to them.
 The Events trait has the same identically signature of the standard Event module (in fact the Event Module is a simple wrapper of the Events trait).
 
 ```php
-class Gamer {
+class Game {
   use Events;
+  public static function loadLevel($name){
+    ...
+    self::trigger("level.loaded", $name);
+  }
 }
 
-Gamer::on("levelup",function(){
-  echo "Yay!";
+Game::on("level.start",function($level_name){
+  echo "Starting {$level_name}, BRING'EM'ON!!!";
 });
 
-Gamer::on("new_level",function(){
-  Gamer::trigger("levelup");
+Game::on("level.loaded",function($level_name){
+  echo "Reticulating splines for {$level_name}...";
+  Game::trigger("level.start", $level_name);
 });
 
-Gamer::trigger("new_level");
+Game::loadLevel("E1M1");
+
 ```
