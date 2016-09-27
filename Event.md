@@ -94,11 +94,11 @@ class Game {
 }
 
 Game::on("level.start",function($level_name){
-  echo "Starting {$level_name}, BRING'EM'ON!!!";
+  echo "Starting {$level_name}, BRING'EM'ON!!!\n";
 });
 
 Game::on("level.loaded",function($level_name){
-  echo "Reticulating splines for {$level_name}...";
+  echo "Reticulating splines for {$level_name}...\n";
   Game::trigger("level.start", $level_name);
 });
 
