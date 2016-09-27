@@ -102,6 +102,15 @@ Game::on("level.loaded",function($level_name){
   Game::trigger("level.start", $level_name);
 });
 
-Game::loadLevel("E1M1");
+Game::on("level.start",function($level_name){
+  echo "Replenish ammonitions...\n";
+});
 
+Game::loadLevel("E1M1");
+```
+
+```
+Reticulating splines for E1M1...
+Starting E1M1, BRING'EM'ON!!!
+Replenish ammonitions...
 ```
