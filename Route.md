@@ -332,6 +332,24 @@ Route::on('/',(object)[
 {"alpha":123,"beta":[1,2,3]}
 ```
 
+### HTTP/2 Resource Push
+---
+
+You can push resources directly from the Route and RouteGroup definitions.  
+The syntax is the same as for the `Response::push` [method](/caffeina-core/core/wiki/Response#http2-server-push).
+
+```php
+Route::on('/', function() {
+  return View::from('index');
+})->push([
+  'style'  => '/assets/css/main.css',
+  'script' => [
+    '/assets/js/vendors.js',
+    '/assets/js/main.js',
+  ],
+]);
+```
+
 ### URL tagging and Reverse Routing
 ---
 
@@ -407,3 +425,4 @@ Route::onEvent('start',function($route, $args, $method){
 | Name | Parameters | Description |
 |:----:|------------|-------------|
 | `core.route.response`  | `response_body` | Filter the route response body output. |
+
