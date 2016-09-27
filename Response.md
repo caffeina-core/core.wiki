@@ -72,3 +72,54 @@ The `error($code, $message='')` method is used to pass errors.
 ```php
 Response::error(401, "User not authorized");
 ```
+
+### HTTP/2 Server Push
+---
+
+The HTTP/Server Push support is enabled via the `push` method.  
+If you have a list of resource links to be pushed in the next `Response::send` you can pass the URI and the resource type as defined in the [W3C Preload Draft](https://www.w3.org/TR/preload/#server-push-http-2)
+
+```php
+Response::push('/assets/css/main.css');
+Response::push('/assets/js/main.js');
+```
+
+If you don't pass resource type as a second parameter the code will be guess from the extension, however is better (faster) to specify the resource type (for the `as` parameter of the preload header format).
+
+The current auto-discovered resource types are :
+
+| Extensions | Type |
+|:----------:|:----:|
+| `js` | `script` |
+| `css` | `style` |
+| `woff`,`woff2`,`ttf`,`eof` | `font` |
+| `png`,`svg`,`gif`,`jpg` | `image` |
+| *other* | `text` |
+
+
+```php
+Response::push('/assets/css/main.css','style');
+Response::push('/assets/js/main.js','script');
+```
+
+Multiple resources can be passed to a single `push` call via an array :
+
+```php
+Response::push([
+  '/assets/css/main.css',
+  '/assets/js/main.js',
+]);
+```
+
+and as the same as the direct call version you can define resource types via array-keys :
+
+```php
+Response::push([
+  'style'  => '/assets/css/main.css',
+  'script' => [
+    '/assets/js/vendors.js',
+    '/assets/js/main.js',
+  ],
+]);
+```
+
