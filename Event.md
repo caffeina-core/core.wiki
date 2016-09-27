@@ -86,7 +86,7 @@ The Events trait has the same identically signature of the standard Event module
 
 ```php
 class Gamer {
-  use Events.
+  use Events;
 }
 
 Gamer::on("levelup",function(){
