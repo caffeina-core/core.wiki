@@ -70,7 +70,7 @@ Content-Type: application/json
 ```
 
 ```php
-print_r( Response::data() );
+print_r( Request::data() );
 ```
 
 ```php
