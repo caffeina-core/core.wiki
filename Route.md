@@ -361,10 +361,10 @@ Route::on('/user/:id', function ($id) {
 })->tag('user');
 ```
 
-A named route is retrieved via the `Route::as($name)` method :
+A named route is retrieved via the `Route::tagged($name)` method :
 
 ```php
-$user_route = Route::as('user');
+$user_route = Route::tagged('user');
 ```
 
 To get the URL for a route use the `getURL($params = [])` method :
