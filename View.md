@@ -28,6 +28,23 @@ $index_page = View::from('index');
 $error_page = View::from('errors/404.error');
 ```
 
+If you need a chain of fallbacks for templates (just like wordpress template hierarchy) pass an array of template names, they will be resolved in a top-bottom sequence.
+
+```php
+// Search for /templates/article-{id}.php
+// or /templates/article-{slug}.php
+// or fallback to /templates/article.php
+
+$article = new Article;
+
+$index_page = View::from([
+  "article-{$article->id}",
+  "article-{$article->slug}",
+  "article",
+]);
+```
+
+
 ### Rendering a view
 ---
 
