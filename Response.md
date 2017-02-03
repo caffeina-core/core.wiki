@@ -73,6 +73,27 @@ The `error($code, $message='')` method is used to pass errors.
 Response::error(401, "User not authorized");
 ```
 
+
+### Force download of response body
+---
+
+You can force download of response body with `download` method passing filename as parameter. 
+Pass a falsy value to disable download.
+
+```php
+Response::download("export.csv");
+```
+Download method support also array as parameter with raw string data.
+
+```php
+Response::download([
+	"filename" 	=> "export.csv",
+	"charset" 	=> "utf-8",
+	"mime" 		=> "text/csv",
+	"body" 		=> CSV::fromSQL("SELECT * FROM users")
+]);
+```
+
 ### HTTP/2 Server Push
 ---
 
