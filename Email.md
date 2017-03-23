@@ -46,10 +46,10 @@ You can add attachments passing file URLs to the `attachments` key :
 
 ```php
 Email::send([
-  'to'           =>  'Peter <dr.banner@greenrelax.com>',
+  'to'           =>  'Bruce <dr.banner@greenrelax.com>',
   'from'         =>  'Tony <tony@starkindustries.com>',
   'subject'      =>  'Jarvis Code Matrix',
-  'message'      =>  "Hey Peter, I'm sending you the AI code matrix of Jarvis.",
+  'message'      =>  "Hey Pea, I'm sending you the AI code matrix of Jarvis.",
   'attachments'  =>  '/usr/home/tony/jarvis.matrix.dat',
 ]);
 ```
